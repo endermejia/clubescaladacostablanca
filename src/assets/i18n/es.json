@@ -129,6 +129,8 @@
       "MENORES": "Menores de edad: No envíes datos personales sin autorización previa de tus padres o tutores."
     },
     "PRIVACIDAD_CHECK": "Acepto la política de privacidad y tratamiento de datos",
+    "AVISO_MENOR_TITULO": "Lee esto si eres menor de edad",
+    "AVISO_MENOR_TEXTO": "Si eres menor de edad, por favor no nos envíes ningún dato personal tuyo ni de tu familia sin previa autorización de tus padres o tutores. Si ellos están de acuerdo podrás participar en las actividades que correspondan. En caso de duda, pide a tu tutor/a que se ponga en contacto con nosotros en clubescaladacostablanca@gmail.com.",
     "ERROR": {
       "REQUERIDO": "Este campo es obligatorio",
       "EMAIL": "Email no válido",

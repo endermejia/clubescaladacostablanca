@@ -129,6 +129,8 @@
       "MENORES": "Minors: Do not submit personal data without prior authorization from your parents or legal guardians."
     },
     "PRIVACIDAD_CHECK": "I accept the privacy policy and data processing",
+    "AVISO_MENOR_TITULO": "Read this if you are a minor",
+    "AVISO_MENOR_TEXTO": "If you are a minor, please do not send us any personal data about yourself or your family without prior authorization from your parents or legal guardians. If they agree, you may participate in the corresponding activities. If in doubt, ask your guardian to contact us at clubescaladacostablanca@gmail.com.",
     "ERROR": {
       "REQUERIDO": "This field is required",
       "EMAIL": "Invalid email",

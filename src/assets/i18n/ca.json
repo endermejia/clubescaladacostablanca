@@ -129,6 +129,8 @@
       "MENORES": "Menors d'edat: No envies dades personals sense autorització prèvia dels teus pares o tutors."
     },
     "PRIVACIDAD_CHECK": "Accepto la política de privadesa i tractament de dades",
+    "AVISO_MENOR_TITULO": "Llig açò si eres menor d'edat",
+    "AVISO_MENOR_TEXTO": "Si eres menor d'edat, per favor no ens envies cap dada personal teua ni de la teua família sense autorització prèvia dels teus pares o tutors. Si ells estan d'acord podràs participar en les activitats que corresponguen. En cas de dubte, demana al teu tutor/a que es pose en contacte amb nosaltres en clubescaladacostablanca@gmail.com.",
     "ERROR": {
       "REQUERIDO": "Aquest camp és obligatori",
       "EMAIL": "Email no vàlid",

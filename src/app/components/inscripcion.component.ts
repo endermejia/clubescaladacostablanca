@@ -1182,6 +1182,20 @@ export const MY_DATE_FORMATS = {
                     </div>
                   </details>
 
+                  @if (isMenor()) {
+                    <div
+                      class="alert alert-warning py-2 px-3 small border-warning mb-0"
+                    >
+                      <div class="fw-bold mb-1">
+                        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                        {{ 'INSCRIPCION.AVISO_MENOR_TITULO' | translate }}
+                      </div>
+                      <div>
+                        {{ 'INSCRIPCION.AVISO_MENOR_TEXTO' | translate }}
+                      </div>
+                    </div>
+                  }
+
                   <div>
                     <mat-checkbox formControlName="aceptarPrivacidad" required>
                       {{ 'INSCRIPCION.PRIVACIDAD_CHECK' | translate }} *
@@ -1781,6 +1795,11 @@ export class InscripcionComponent implements OnInit {
     return this.provincias.filter((option) =>
       option.toLowerCase().includes(filterValue),
     );
+  }
+
+  isMenor(): boolean {
+    const cat = this.categoriaEdad();
+    return cat === 'Juvenil' || cat === 'Infantil';
   }
 
   isModalidadAFamiliarSelected(): boolean {
