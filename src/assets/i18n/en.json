@@ -72,7 +72,7 @@
     "rights": "All rights reserved."
   },
   "INSCRIPCION": {
-    "TITULO": "Registration Form C.E.C.B. 2026",
+    "TITULO": "Registration Form C.E.C.B. 2027",
     "PASO1": { "TITULO": "Personal Data" },
     "PASO2": { "TITULO": "Modality and License" },
     "PASO3": { "TITULO": "Communications" },
@@ -100,10 +100,10 @@
       "NO_FEDERARME": "I don't want a license (Member only)"
     },
     "NOMBRE_CLUB": "Origin club name",
-    "SUBIR_LICENCIA": "Upload your current license image",
+    "SUBIR_LICENCIA": "Upload image of the back of your 2027 license (showing your personal data)",
     "TIPO_LICENCIA": "License type",
-    "INFO_FEDME": "FEDME Enabling: If you participate in FEDME competitions and activities or use mountain huts with a discount.",
-    "VER_TARIFAS": "View all rates and modalities 2026 (PDF)",
+    "INFO_FEDME": "FEDME Enabling: If you participate in FEDME competitions and activities or use mountain huts with a discount. Ages: Adult (18+), Youth (14-17), Child (0-13).",
+    "VER_TARIFAS": "View all rates and modalities 2027",
     "FORMATO_LICENCIA": "License format",
     "FORMATO": {
       "DIGITAL": "Digital",
@@ -112,7 +112,7 @@
     "SUBIR_DNI_MENOR": "Minor's ID or Family Book",
     "SUBIR_ACREDITACION_PADRE": "Parent/Guardian Proof (ID or Family Book)",
     "INFO_MOD_FAMILIAR": "If you are completing this form to register a minor in the 'A Family' category, you must attach an image of the document (ID or Family Book) proving guardianship. Please note that the adult must be licensed (or in the process of becoming licensed) with the FEMECV.",
-    "WHATSAPP_CHECK": "I want to join the WhatsApp group C.E.C.B. MEMBERS 2026",
+    "WHATSAPP_CHECK": "I want to join the WhatsApp group C.E.C.B. MEMBERS 2027",
     "WHATSAPP_INFO": "You will be added to the 'Information' group by default.",
     "PRIVACIDAD_CHECK": "I accept the privacy policy and data processing",
     "ERROR": {
@@ -133,7 +133,8 @@
     "INFO_PAGO_TITULO": "Payment Information",
     "TRANSFERENCIA_INSTRUCCION": "Please, make a bank transfer to the following account number:",
     "CONCEPTO": "Concept",
-    "CUOTA_2026": "Fee 2026",
+    "CUOTA_2027": "Fee 2027",
+    "CUOTA_LICENCIA_2027": "Fee + license 2027",
     "COPIAR_IBAN": "Click to copy account number",
     "IBAN_COPIADO": "Account number copied to clipboard",
     "CERRAR": "Close",
@@ -166,7 +167,10 @@
         "TITULO": "Autonomous",
         "DESC": "Basic regional license"
       },
-      "MOD_A": { "TITULO": "Modality A", "DESC": "National Coverage" },
+      "MOD_A": {
+        "TITULO": "Modality A",
+        "DESC": "National Coverage (Recommended)"
+      },
       "MOD_A_FAM": {
         "TITULO": "Modality A Family",
         "DESC": "Discount applied if parent is also licensed"
@@ -175,7 +179,10 @@
         "TITULO": "Modality B",
         "DESC": "Spain, French Pyrenees, Andorra and Portugal"
       },
-      "MOD_C": { "TITULO": "Modality C", "DESC": "Worldwide Coverage" }
+      "MOD_C": {
+        "TITULO": "Modality C",
+        "DESC": "Worldwide Coverage (up to 7000m)"
+      }
     }
   }
 }

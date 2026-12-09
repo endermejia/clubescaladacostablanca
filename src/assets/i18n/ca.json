@@ -72,7 +72,7 @@
     "rights": "Tots els drets reservats."
   },
   "INSCRIPCION": {
-    "TITULO": "Formulari d'Inscripció C.E.C.B. 2026",
+    "TITULO": "Formulari d'Inscripció C.E.C.B. 2027",
     "PASO1": { "TITULO": "Dades Personals" },
     "PASO2": { "TITULO": "Modalitat i Llicència" },
     "PASO3": { "TITULO": "Comunicacions" },
@@ -100,10 +100,10 @@
       "NO_FEDERARME": "No desitjo federar-me (Només soci)"
     },
     "NOMBRE_CLUB": "Nom del club d'origen",
-    "SUBIR_LICENCIA": "Pujar imatge de la teva llicència actual",
+    "SUBIR_LICENCIA": "Pujar imatge de la part posterior de la teva llicència 2027 (on figuren les teves dades)",
     "TIPO_LICENCIA": "Tipus de llicència",
-    "INFO_FEDME": "Habilitació FEDME: Si participes en competicions i activitats FEDME o utilitzes els refugis amb descompte.",
-    "VER_TARIFAS": "Veure totes les tarifes i modalitats 2026 (PDF)",
+    "INFO_FEDME": "Habilitació FEDME: Si participes en competicions i activitats FEDME o utilitzes els refugis amb descompte. Edats: Adult (≥18 anys), Juvenil (14-17 anys), Infantil (0-13 anys).",
+    "VER_TARIFAS": "Veure totes les tarifes i modalitats 2027",
     "FORMATO_LICENCIA": "Format de la llicència",
     "FORMATO": {
       "DIGITAL": "Digital",
@@ -112,7 +112,7 @@
     "SUBIR_DNI_MENOR": "DNI del menor o Llibre de Família",
     "SUBIR_ACREDITACION_PADRE": "Acreditació de pare/mare (DNI o Llibre de Família)",
     "INFO_MOD_FAMILIAR": "Si estàs emplenant aquest formulari per a federar un menor en la categoria 'A Familiar', és imprescindible adjuntar una imatge del document (DNI o Llibre de Família) que acredite la tutoria. A més, recorda que és requisit que l'adult estiga federat (o en procés de fer-ho) en la FEMECV.",
-    "WHATSAPP_CHECK": "Desitjo unir-me al grup de WhatsApp C.E.C.B. SOCIS 2026",
+    "WHATSAPP_CHECK": "Desitjo unir-me al grup de WhatsApp C.E.C.B. SOCIS 2027",
     "WHATSAPP_INFO": "Al grup d''Informació' se t'afegirà per defecte.",
     "PRIVACIDAD_CHECK": "Accepto la política de privadesa i tractament de dades",
     "ERROR": {
@@ -133,7 +133,8 @@
     "INFO_PAGO_TITULO": "Informació per al pagament",
     "TRANSFERENCIA_INSTRUCCION": "Per favor, realitza una transferència bancària al següent número de compte:",
     "CONCEPTO": "Concepte",
-    "CUOTA_2026": "Quota 2026",
+    "CUOTA_2027": "Quota 2027",
+    "CUOTA_LICENCIA_2027": "Quota més llicència 2027",
     "COPIAR_IBAN": "Fes clic per copiar el número de compte",
     "IBAN_COPIADO": "Número de compte copiat al porta-retalls",
     "CERRAR": "Tancar",
@@ -166,7 +167,10 @@
         "TITULO": "Autonòmica",
         "DESC": "Llicència bàsica autonòmica"
       },
-      "MOD_A": { "TITULO": "Modalitat A", "DESC": "Cobertura Nacional" },
+      "MOD_A": {
+        "TITULO": "Modalitat A",
+        "DESC": "Cobertura Nacional (Recomanada)"
+      },
       "MOD_A_FAM": {
         "TITULO": "Modalitat A Familiar",
         "DESC": "Descompte aplicat si pare/mare es federen"
@@ -175,7 +179,10 @@
         "TITULO": "Modalitat B",
         "DESC": "Espanya, Pirineu Francès, Andorra i Portugal"
       },
-      "MOD_C": { "TITULO": "Modalitat C", "DESC": "Cobertura Mundial" }
+      "MOD_C": {
+        "TITULO": "Modalitat C",
+        "DESC": "Cobertura Mundial (fins a 7000m)"
+      }
     }
   }
 }

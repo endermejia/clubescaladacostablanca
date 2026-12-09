@@ -58,7 +58,7 @@ export const CUOTA_SOCIO_BASE = 15.0;
 export const SUPLEMENTO_TARJETA_FISICA = 2.0;
 export const ALLOWED_FILE_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
 
-export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
+export const TARIFAS_LICENCIAS_2027: ModalidadLicencia[] = [
   {
     id: 'autonomica',
     nombre: 'INSCRIPCION.LICENCIAS.AUTONOMICA.TITULO',
@@ -70,12 +70,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'aut_adu_base',
             nombre: 'INSCRIPCION.LICENCIAS.ADULTO_BASE',
-            precio: 51.89,
+            precio: 54.63,
           },
           {
             id: 'aut_adu_esc',
             nombre: 'INSCRIPCION.LICENCIAS.ADULTO_ESC',
-            precio: 63.89,
+            precio: 66.63,
           },
         ],
       },
@@ -85,12 +85,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'aut_juv_base',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL_BASE',
-            precio: 38.57,
+            precio: 40.71,
           },
           {
             id: 'aut_juv_esc',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL_ESC',
-            precio: 48.57,
+            precio: 50.71,
           },
         ],
       },
@@ -107,12 +107,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'a_adu_base',
             nombre: 'INSCRIPCION.LICENCIAS.ADULTO',
-            precio: 62.66,
+            precio: 66.15,
           },
           {
             id: 'a_adu_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.ADULTO_FEDME',
-            precio: 77.48,
+            precio: 81.65,
           },
         ],
       },
@@ -122,12 +122,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'a_juv_base',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL',
-            precio: 51.66,
+            precio: 54.71,
           },
           {
             id: 'a_juv_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL_FEDME',
-            precio: 59.25,
+            precio: 62.71,
           },
         ],
       },
@@ -137,12 +137,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'a_inf_base',
             nombre: 'INSCRIPCION.LICENCIAS.INFANTIL',
-            precio: 32.69,
+            precio: 34.66,
           },
           {
             id: 'a_inf_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.INFANTIL_FEDME',
-            precio: 35.25,
+            precio: 37.16,
           },
         ],
       },
@@ -159,12 +159,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'afam_juv_base',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL_FAM',
-            precio: 34.93,
+            precio: 36.81,
           },
           {
             id: 'afam_juv_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL_FAM_FEDME',
-            precio: 42.52,
+            precio: 44.81,
           },
         ],
       },
@@ -174,12 +174,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'afam_inf_base',
             nombre: 'INSCRIPCION.LICENCIAS.INFANTIL_FAM',
-            precio: 21.34,
+            precio: 22.52,
           },
           {
             id: 'afam_inf_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.INFANTIL_FAM_FEDME',
-            precio: 23.9,
+            precio: 25.02,
           },
         ],
       },
@@ -196,12 +196,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'b_adu_base',
             nombre: 'INSCRIPCION.LICENCIAS.ADULTO',
-            precio: 96.47,
+            precio: 102.33,
           },
           {
             id: 'b_adu_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.ADULTO_FEDME',
-            precio: 111.29,
+            precio: 117.83,
           },
         ],
       },
@@ -211,12 +211,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'b_juv_base',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL',
-            precio: 85.47,
+            precio: 90.89,
           },
           {
             id: 'b_juv_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL_FEDME',
-            precio: 93.06,
+            precio: 98.89,
           },
         ],
       },
@@ -226,12 +226,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'b_inf_base',
             nombre: 'INSCRIPCION.LICENCIAS.INFANTIL',
-            precio: 57.76,
+            precio: 61.48,
           },
           {
             id: 'b_inf_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.INFANTIL_FEDME',
-            precio: 60.32,
+            precio: 63.98,
           },
         ],
       },
@@ -248,12 +248,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'c_adu_base',
             nombre: 'INSCRIPCION.LICENCIAS.ADULTO',
-            precio: 141.5,
+            precio: 150.51,
           },
           {
             id: 'c_adu_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.ADULTO_FEDME',
-            precio: 156.32,
+            precio: 166.01,
           },
         ],
       },
@@ -263,12 +263,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'c_juv_base',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL',
-            precio: 130.5,
+            precio: 139.07,
           },
           {
             id: 'c_juv_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.JUVENIL_FEDME',
-            precio: 138.09,
+            precio: 147.07,
           },
         ],
       },
@@ -278,12 +278,12 @@ export const TARIFAS_LICENCIAS_2026: ModalidadLicencia[] = [
           {
             id: 'c_inf_base',
             nombre: 'INSCRIPCION.LICENCIAS.INFANTIL',
-            precio: 122.3,
+            precio: 130.54,
           },
           {
             id: 'c_inf_fedme',
             nombre: 'INSCRIPCION.LICENCIAS.INFANTIL_FEDME',
-            precio: 124.86,
+            precio: 133.04,
           },
         ],
       },
@@ -709,12 +709,12 @@ export const MY_DATE_FORMATS = {
                 <div class="mt-3">
                   <div class="mb-2 text-end">
                     <a
-                      href="https://www.femecv.com/sites/default/files/2026-03/Tarifas%20licencias%202026%20-%20web%20castellano%20%281%29.pdf"
+                      href="https://www.femecv.com/licencias-y-seguros/licencia-de-montana-femecv"
                       target="_blank"
                       rel="noopener"
                       class="small text-decoration-none"
                     >
-                      <i class="bi bi-file-pdf"></i>
+                      <i class="bi bi-box-arrow-up-right"></i>
                       {{ 'INSCRIPCION.VER_TARIFAS' | translate }}
                     </a>
                   </div>
@@ -1033,7 +1033,13 @@ export const MY_DATE_FORMATS = {
                 <div class="alert alert-warning mb-0">
                   <strong>{{ 'INSCRIPCION.CONCEPTO' | translate }}:</strong>
                   {{ personalDataForm.value.nombre }}
-                  {{ personalDataForm.value.apellidos }} Cuota 2026
+                  {{ personalDataForm.value.apellidos }}
+                  {{
+                    (getLicenciaPrice() > 0
+                      ? 'INSCRIPCION.CUOTA_LICENCIA_2027'
+                      : 'INSCRIPCION.CUOTA_2027'
+                    ) | translate
+                  }}
                 </div>
               </mat-card>
 
@@ -1211,7 +1217,7 @@ export class InscripcionComponent implements OnInit {
   isSending = false;
   isSent = false;
 
-  tarifas = TARIFAS_LICENCIAS_2026;
+  tarifas = TARIFAS_LICENCIAS_2027;
   provincias = PROVINCIAS_ESPANA;
   cuotaSocioBase = CUOTA_SOCIO_BASE;
   suplementoFisica = SUPLEMENTO_TARJETA_FISICA;

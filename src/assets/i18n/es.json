@@ -72,7 +72,7 @@
     "rights": "Todos los derechos reservados."
   },
   "INSCRIPCION": {
-    "TITULO": "Formulario de Inscripción C.E.C.B. 2026",
+    "TITULO": "Formulario de Inscripción C.E.C.B. 2027",
     "PASO1": { "TITULO": "Datos Personales" },
     "PASO2": { "TITULO": "Modalidad y Licencia" },
     "PASO3": { "TITULO": "Comunicaciones" },
@@ -100,10 +100,10 @@
       "NO_FEDERARME": "No deseo federarme (Solo socio)"
     },
     "NOMBRE_CLUB": "Nombre del club de origen",
-    "SUBIR_LICENCIA": "Subir imagen de tu licencia actual",
+    "SUBIR_LICENCIA": "Subir imagen de la parte posterior de tu licencia 2027 (donde figuran tus datos)",
     "TIPO_LICENCIA": "Tipo de licencia",
-    "INFO_FEDME": "Habilitación FEDME: Si participas en competiciones y actividades FEDME o utilizas los refugios con descuento.",
-    "VER_TARIFAS": "Ver todas las tarifas y modalidades 2026 (PDF)",
+    "INFO_FEDME": "Habilitación FEDME: Si participas en competiciones y actividades FEDME o utilizas los refugios con descuento. Edades: Adulto (≥18 años), Juvenil (14-17 años), Infantil (0-13 años).",
+    "VER_TARIFAS": "Ver todas las tarifas y modalidades 2027",
     "FORMATO_LICENCIA": "Formato de la licencia",
     "FORMATO": {
       "DIGITAL": "Digital",
@@ -112,7 +112,7 @@
     "SUBIR_DNI_MENOR": "DNI del menor o Libro de Familia",
     "SUBIR_ACREDITACION_PADRE": "Acreditación de padre/madre (DNI o Libro de Familia)",
     "INFO_MOD_FAMILIAR": "Si estás cumplimentando este formulario para federar a un menor en la categoría 'A Familiar', es imprescindible adjuntar una imagen del documento (DNI o Libro de Familia) que acredite la tutoría. Además, recuerda que es requisito que el adulto esté federado (o en proceso de hacerlo) en la FEMECV.",
-    "WHATSAPP_CHECK": "Deseo unirme al grupo de WhatsApp C.E.C.B. SOCIOS 2026",
+    "WHATSAPP_CHECK": "Deseo unirme al grupo de WhatsApp C.E.C.B. SOCIOS 2027",
     "WHATSAPP_INFO": "Al grupo de 'Información' se te añadirá por defecto.",
     "PRIVACIDAD_CHECK": "Acepto la política de privacidad y tratamiento de datos",
     "ERROR": {
@@ -133,7 +133,8 @@
     "INFO_PAGO_TITULO": "Información para el pago",
     "TRANSFERENCIA_INSTRUCCION": "Por favor, realiza una transferencia bancaria al siguiente número de cuenta:",
     "CONCEPTO": "Concepto",
-    "CUOTA_2026": "Cuota 2026",
+    "CUOTA_2027": "Cuota 2027",
+    "CUOTA_LICENCIA_2027": "Cuota más licencia 2027",
     "COPIAR_IBAN": "Haz clic para copiar el número de cuenta",
     "IBAN_COPIADO": "Número de cuenta copiado al portapapeles",
     "CERRAR": "Cerrar",
@@ -165,7 +166,10 @@
         "TITULO": "Autonómica",
         "DESC": "Licencia básica autonómica"
       },
-      "MOD_A": { "TITULO": "Modalidad A", "DESC": "Cobertura Nacional" },
+      "MOD_A": {
+        "TITULO": "Modalidad A",
+        "DESC": "Cobertura Nacional (Recomendada)"
+      },
       "MOD_A_FAM": {
         "TITULO": "Modalidad A Familiar",
         "DESC": "Descuento aplicado si padre/madre se federan"
@@ -174,7 +178,10 @@
         "TITULO": "Modalidad B",
         "DESC": "España, Pirineo Francés, Andorra y Portugal"
       },
-      "MOD_C": { "TITULO": "Modalidad C", "DESC": "Cobertura Mundial" }
+      "MOD_C": {
+        "TITULO": "Modalidad C",
+        "DESC": "Cobertura Mundial (hasta 7000m)"
+      }
     }
   }
 }
