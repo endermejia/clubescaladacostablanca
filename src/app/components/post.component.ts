@@ -113,18 +113,20 @@ import { SectionScrollService } from '../services/section-scroll.service';
         <!-- Sidebar -->
         <aside class="col-lg-4">
           <div class="side-card">
-            <h3>{{ 'blog.publications' | translate }}</h3>
+            <h2>{{ 'blog.publications' | translate }}</h2>
             <div class="d-flex flex-column gap-2">
               @for (relatedPost of blogService.posts(); track relatedPost.id) {
                 @if (relatedPost.id === post()?.id) {
                   <div class="side-item is-current" aria-current="page">
                     <img
-                      [src]="relatedPost.images[0]?.url || 'assets/logo.webp'"
+                      [src]="relatedPost.images[0]?.url || 'assets/logo-sm.webp'"
                       alt=""
+                      width="74"
+                      height="58"
                       loading="lazy"
                     />
                     <div>
-                      <h4>{{ relatedPost.title }}</h4>
+                      <h3>{{ relatedPost.title }}</h3>
                       <p>
                         {{ relatedPost.published | date: 'dd MMM' }}
                         <span class="side-badge">{{
@@ -140,12 +142,14 @@ import { SectionScrollService } from '../services/section-scroll.service';
                     [attr.aria-label]="relatedPost.title"
                   >
                     <img
-                      [src]="relatedPost.images[0]?.url || 'assets/logo.webp'"
+                      [src]="relatedPost.images[0]?.url || 'assets/logo-sm.webp'"
                       alt=""
+                      width="74"
+                      height="58"
                       loading="lazy"
                     />
                     <div>
-                      <h4>{{ relatedPost.title }}</h4>
+                      <h3>{{ relatedPost.title }}</h3>
                       <p>{{ relatedPost.published | date: 'dd MMM' }}</p>
                     </div>
                   </a>

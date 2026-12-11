@@ -1,6 +1,5 @@
 import {
   Component,
-  HostListener,
   OnInit,
   PLATFORM_ID,
   computed,
@@ -23,7 +22,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
+  DateAdapter,
   MAT_DATE_LOCALE,
+  NativeDateAdapter,
   provideNativeDateAdapter,
 } from '@angular/material/core';
 
@@ -68,6 +69,7 @@ export interface SubmittedSummary {
   nombreCompleto: string;
   dni: string;
   email: string;
+  telefono: string;
   situacionLabel: string;
   licenciaNombre: string;
   formatoLicencia: string;
@@ -77,6 +79,50 @@ export interface SubmittedSummary {
 }
 
 export const ANIO_TEMPORADA = 2027;
+
+export function parseSpanishDate(value: string): Date | null {
+  const match = value.trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if (!match) return null;
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  if (year < 1900) return null;
+  const date = new Date(year, month - 1, day);
+  return date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day
+    ? date
+    : null;
+}
+
+/** Parses and formats DD/MM/YYYY keyboard input cleanly and starts weeks on Monday. */
+export class SpanishDateAdapter extends NativeDateAdapter {
+  override getFirstDayOfWeek(): number {
+    return 1;
+  }
+
+  override format(date: Date, displayFormat: object): string {
+    if (
+      displayFormat &&
+      typeof displayFormat === 'object' &&
+      'year' in displayFormat &&
+      'month' in displayFormat &&
+      'day' in displayFormat
+    ) {
+      const d = String(date.getDate()).padStart(2, '0');
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      return `${d}/${m}/${date.getFullYear()}`;
+    }
+    return super.format(date, displayFormat);
+  }
+
+  override parse(value: unknown): Date | null {
+    if (typeof value === 'string') {
+      return parseSpanishDate(value);
+    }
+    return super.parse(value);
+  }
+}
 export const CUOTA_SOCIO_BASE = 15.0;
 export const SUPLEMENTO_TARJETA_FISICA = 2.0;
 export const CLUB_IBAN = 'ES54 3005 0067 1127 0304 4426';
@@ -393,6 +439,7 @@ export const PROVINCIAS_ESPANA = [
   ],
   providers: [
     provideNativeDateAdapter(),
+    { provide: DateAdapter, useClass: SpanishDateAdapter },
     { provide: MAT_DATE_LOCALE, useValue: 'es-ES' },
   ],
 
@@ -418,7 +465,7 @@ export const PROVINCIAS_ESPANA = [
             </div>
 
             <mat-card class="bg-light p-3 p-md-4 mb-4 border-0">
-              <h5 class="mb-3">{{ 'INSCRIPCION.RESUMEN_DATOS' | translate }}</h5>
+              <h2 class="h5 mb-3">{{ 'INSCRIPCION.RESUMEN_DATOS' | translate }}</h2>
               <div class="row small">
                 <div class="col-md-6">
                   <p class="mb-1">
@@ -432,6 +479,10 @@ export const PROVINCIAS_ESPANA = [
                   <p class="mb-1">
                     <strong>{{ 'INSCRIPCION.EMAIL' | translate }}:</strong>
                     {{ summary.email }}
+                  </p>
+                  <p class="mb-1">
+                    <strong>{{ 'INSCRIPCION.TELEFONO' | translate }}:</strong>
+                    {{ summary.telefono }}
                   </p>
                 </div>
                 <div class="col-md-6">
@@ -454,10 +505,10 @@ export const PROVINCIAS_ESPANA = [
             </mat-card>
 
             <mat-card class="border-primary border p-3 p-md-4 mb-4 shadow-sm">
-              <h5 class="text-primary mb-3">
+              <h2 class="h5 text-primary mb-3">
                 <mat-icon class="align-middle me-2">payments</mat-icon>
                 {{ 'INSCRIPCION.INFO_PAGO_TITULO' | translate }}
-              </h5>
+              </h2>
 
               <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded mb-3">
                 <div>
@@ -535,203 +586,7 @@ export const PROVINCIAS_ESPANA = [
             [linear]="true"
             (selectionChange)="onStepChange($event)"
           >
-            <!-- PASO 1: DATOS PERSONALES -->
-            <mat-step
-              [stepControl]="personalDataForm"
-              [errorMessage]="'INSCRIPCION.ERROR.REQUERIDO' | translate"
-            >
-              <form [formGroup]="personalDataForm">
-                <ng-template matStepLabel
-                  ><span class="step-ico" aria-hidden="true"
-                    ><i class="bi bi-person"></i></span
-                  >{{ 'INSCRIPCION.PASO1.TITULO' | translate }}</ng-template
-                >
-
-                <div class="form-fields">
-
-                  <div class="row">
-                    <div class="col-md-6">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.NOMBRE' | translate }}</mat-label>
-                        <input matInput formControlName="nombre" required />
-                        @if (personalDataForm.get('nombre')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                    <div class="col-md-6">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.APELLIDOS' | translate }}</mat-label>
-                        <input matInput formControlName="apellidos" required />
-                        @if (personalDataForm.get('apellidos')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-md-6">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.DNI' | translate }}</mat-label>
-                        <input matInput formControlName="dni" required />
-                        @if (personalDataForm.get('dni')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                    <div class="col-md-6">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.FECHA_NAC' | translate }}</mat-label>
-                        <input
-                          matInput
-                          [matDatepicker]="picker"
-                          formControlName="fechaNacimiento"
-                          required
-                        />
-                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-                        <mat-datepicker #picker></mat-datepicker>
-                        @if (personalDataForm.get('fechaNacimiento')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                  </div>
-
-                  <div class="field-group">
-                    <span class="choice-label">{{ 'INSCRIPCION.GENERO' | translate }} *</span>
-                    <div class="choice-grid choice-grid--2">
-                      <label
-                        class="choice-card choice-card--row"
-                        [class.selected]="personalDataForm.get('genero')?.value === 'Mujer'"
-                      >
-                        <input
-                          type="radio"
-                          formControlName="genero"
-                          value="Mujer"
-                          class="choice-input"
-                        />
-                        <span class="choice-icon" aria-hidden="true"><i class="bi bi-gender-female"></i></span>
-                        <span class="choice-title">{{ 'INSCRIPCION.MUJER' | translate }}</span>
-                        <span class="choice-check" aria-hidden="true"></span>
-                      </label>
-                      <label
-                        class="choice-card choice-card--row"
-                        [class.selected]="personalDataForm.get('genero')?.value === 'Hombre'"
-                      >
-                        <input
-                          type="radio"
-                          formControlName="genero"
-                          value="Hombre"
-                          class="choice-input"
-                        />
-                        <span class="choice-icon" aria-hidden="true"><i class="bi bi-gender-male"></i></span>
-                        <span class="choice-title">{{ 'INSCRIPCION.HOMBRE' | translate }}</span>
-                        <span class="choice-check" aria-hidden="true"></span>
-                      </label>
-                    </div>
-                    @if (
-                      personalDataForm.get('genero')?.touched &&
-                      personalDataForm.get('genero')?.hasError('required')
-                    ) {
-                      <p class="field-error">{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</p>
-                    }
-                  </div>
-                  <div class="form-divider"></div>
-
-                  <div class="row">
-                    <div class="col-md-8">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.DOMICILIO' | translate }}</mat-label>
-                        <input matInput formControlName="domicilio" required />
-                        @if (personalDataForm.get('domicilio')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                    <div class="col-md-4">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.CP' | translate }}</mat-label>
-                        <input
-                          matInput
-                          formControlName="cp"
-                          maxlength="5"
-                          inputmode="numeric"
-                          required
-                        />
-                        @if (personalDataForm.get('cp')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                        @if (personalDataForm.get('cp')?.hasError('pattern')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.CP' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-md-6">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.POBLACION' | translate }}</mat-label>
-                        <input matInput formControlName="poblacion" required />
-                        @if (personalDataForm.get('poblacion')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                    <div class="col-md-6">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.PROVINCIA' | translate }}</mat-label>
-                        <input
-                          type="text"
-                          matInput
-                          formControlName="provincia"
-                          [matAutocomplete]="auto"
-                          required
-                        />
-                        <mat-autocomplete #auto="matAutocomplete">
-                          @for (option of filteredProvincias$ | async; track option) {
-                            <mat-option [value]="option">{{ option }}</mat-option>
-                          }
-                        </mat-autocomplete>
-                        @if (personalDataForm.get('provincia')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-md-6">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.EMAIL' | translate }}</mat-label>
-                        <input matInput type="email" formControlName="email" required />
-                        @if (personalDataForm.get('email')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                        @if (personalDataForm.get('email')?.hasError('email')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.EMAIL' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                    <div class="col-md-6">
-                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
-                        <mat-label>{{ 'INSCRIPCION.TELEFONO' | translate }}</mat-label>
-                        <input matInput type="tel" formControlName="telefono" required />
-                        @if (personalDataForm.get('telefono')?.hasError('required')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
-                        }
-                        @if (personalDataForm.get('telefono')?.hasError('pattern')) {
-                          <mat-error>{{ 'INSCRIPCION.ERROR.TELEFONO' | translate }}</mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                  </div>
-                </div>
-              </form>
-            </mat-step>
-
-            <!-- PASO 2: MODALIDAD Y LICENCIA -->
+            <!-- PASO 1: MODALIDAD Y LICENCIA -->
             <mat-step
               [stepControl]="licenciaForm"
               [errorMessage]="'INSCRIPCION.ERROR.REQUERIDO' | translate"
@@ -740,10 +595,65 @@ export const PROVINCIAS_ESPANA = [
                 <ng-template matStepLabel
                   ><span class="step-ico" aria-hidden="true"
                     ><i class="bi bi-card-checklist"></i></span
-                  >{{ 'INSCRIPCION.PASO2.TITULO' | translate }}</ng-template
+                  >{{ 'INSCRIPCION.PASO1.TITULO' | translate }}</ng-template
                 >
 
                 <p class="step-lead">{{ 'INSCRIPCION.SITUACION_LEAD' | translate }}</p>
+
+                <div class="form-group mb-3">
+                  <div class="row align-items-start g-3">
+                    <div class="col-md-6">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100 mb-0">
+                        <mat-label>{{ 'INSCRIPCION.FECHA_NAC' | translate }}</mat-label>
+                        <input
+                          matInput
+                          [matDatepicker]="picker"
+                          [min]="minBirthDate"
+                          [max]="maxBirthDate"
+                          formControlName="fechaNacimiento"
+                          placeholder="DD/MM/AAAA"
+                          maxlength="10"
+                          inputmode="numeric"
+                          (input)="onFechaNacimientoInput($event)"
+                          required
+                        />
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker startView="multi-year"></mat-datepicker>
+                        @if (
+                          licenciaForm.get('fechaNacimiento')?.hasError('matDatepickerParse') ||
+                          licenciaForm.get('fechaNacimiento')?.hasError('matDatepickerMax') ||
+                          licenciaForm.get('fechaNacimiento')?.hasError('matDatepickerMin')
+                        ) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.FECHA_INVALIDA' | translate }}</mat-error>
+                        } @else if (licenciaForm.get('fechaNacimiento')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                      <p class="form-hint mt-0 mb-2">{{ 'INSCRIPCION.FECHA_NAC_AYUDA' | translate }}</p>
+                      @if (categoriaEdad(); as cat) {
+                        <span class="badge bg-primary-subtle text-primary-emphasis categoria-badge">
+                          <i class="bi bi-person-badge me-1" aria-hidden="true"></i>
+                          {{ 'INSCRIPCION.CATEGORIA_DETECTADA' | translate }}:
+                          <strong>{{ 'INSCRIPCION.' + cat | translate }}</strong>
+                        </span>
+                      }
+                    </div>
+                  </div>
+
+                  @if (isMenor()) {
+                    <div class="alert alert-warning py-2 px-3 small border-warning mt-3 mb-0">
+                      <div class="fw-bold mb-1">
+                        <i class="bi bi-exclamation-triangle-fill me-1" aria-hidden="true"></i>
+                        {{ 'INSCRIPCION.AVISO_MENOR_TITULO' | translate }}
+                      </div>
+                      <div>{{ 'INSCRIPCION.AVISO_MENOR_TEXTO' | translate }}</div>
+                    </div>
+                  }
+                </div>
+
+                <div class="form-divider"></div>
 
                 <div class="form-group">
                   <span class="choice-label">{{ 'INSCRIPCION.SITUACION_PREGUNTA' | translate }}</span>
@@ -880,21 +790,13 @@ export const PROVINCIAS_ESPANA = [
                 <!-- Lógica condicional: Socio + FEMECV -->
                 @if (licenciaForm.get('situacion')?.value === 'Socio + FEMECV') {
                   <div class="form-group">
-                    <span class="choice-label">{{ 'INSCRIPCION.MODALIDAD' | translate }}</span>
-
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                      @if (categoriaEdad(); as cat) {
-                        <span class="badge bg-primary-subtle text-primary-emphasis px-2 py-1">
-                          <i class="bi bi-person-badge me-1"></i>
-                          {{ 'INSCRIPCION.CATEGORIA_DETECTADA' | translate }}:
-                          <strong>{{ 'INSCRIPCION.' + cat | translate }}</strong>
-                        </span>
-                      }
+                      <span class="choice-label mb-0">{{ 'INSCRIPCION.MODALIDAD' | translate }}</span>
                       <a
                         href="https://www.femecv.com/licencias-y-seguros/licencia-de-montana-femecv"
                         target="_blank"
                         rel="noopener"
-                        class="tarifas-link ms-auto"
+                        class="tarifas-link"
                       >
                         <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                         {{ 'INSCRIPCION.VER_TARIFAS' | translate }}
@@ -902,7 +804,7 @@ export const PROVINCIAS_ESPANA = [
                     </div>
 
                     <div class="choice-grid choice-grid--mods">
-                      @for (modalidad of getFilteredTarifas(); track modalidad.id) {
+                      @for (modalidad of filteredTarifas(); track modalidad.id) {
                         <button
                           type="button"
                           class="choice-card choice-card--mod"
@@ -910,13 +812,65 @@ export const PROVINCIAS_ESPANA = [
                           (click)="selectModalidad(modalidad)"
                           [attr.aria-pressed]="getSelectedModalidad()?.id === modalidad.id"
                         >
+                          <span class="mod-flags" aria-hidden="true">
+                            @switch (modalidad.id) {
+                              @case ('autonomica') {
+                                <svg class="flag-svg" viewBox="0 0 24 16" width="24" height="16">
+                                  <rect width="24" height="16" fill="#FCDD09"/>
+                                  <rect y="1.8" width="24" height="1.8" fill="#DA121A"/>
+                                  <rect y="5.4" width="24" height="1.8" fill="#DA121A"/>
+                                  <rect y="9" width="24" height="1.8" fill="#DA121A"/>
+                                  <rect y="12.6" width="24" height="1.8" fill="#DA121A"/>
+                                  <rect width="6" height="16" fill="#0F47AF"/>
+                                  <path d="M1.5 6.5L3 5l1.5 1.5V10h-3V6.5z" fill="#FCDD09"/>
+                                </svg>
+                              }
+                              @case ('mod_a') {
+                                <svg class="flag-svg" viewBox="0 0 24 16" width="24" height="16">
+                                  <rect width="24" height="16" fill="#AA151B"/>
+                                  <rect y="4" width="24" height="8" fill="#F1BF00"/>
+                                </svg>
+                              }
+                              @case ('mod_a_fam') {
+                                <svg class="flag-svg" viewBox="0 0 24 16" width="24" height="16">
+                                  <rect width="24" height="16" fill="#AA151B"/>
+                                  <rect y="4" width="24" height="8" fill="#F1BF00"/>
+                                </svg>
+                                <i class="bi bi-people-fill mod-subicon"></i>
+                              }
+                              @case ('mod_b') {
+                                <svg class="flag-svg" viewBox="0 0 24 16" width="24" height="16">
+                                  <rect width="24" height="16" fill="#AA151B"/>
+                                  <rect y="4" width="24" height="8" fill="#F1BF00"/>
+                                </svg>
+                                <svg class="flag-svg" viewBox="0 0 24 16" width="24" height="16">
+                                  <rect width="8" height="16" fill="#002395"/>
+                                  <rect x="8" width="8" height="16" fill="#FFFFFF"/>
+                                  <rect x="16" width="8" height="16" fill="#ED2939"/>
+                                </svg>
+                                <svg class="flag-svg" viewBox="0 0 24 16" width="24" height="16">
+                                  <rect width="8" height="16" fill="#0018A8"/>
+                                  <rect x="8" width="8" height="16" fill="#FEDF00"/>
+                                  <rect x="16" width="8" height="16" fill="#D52B1E"/>
+                                </svg>
+                                <svg class="flag-svg" viewBox="0 0 24 16" width="24" height="16">
+                                  <rect width="9" height="16" fill="#006600"/>
+                                  <rect x="9" width="15" height="16" fill="#FF0000"/>
+                                  <circle cx="9" cy="8" r="2.6" fill="#FFCC00"/>
+                                </svg>
+                              }
+                              @case ('mod_c') {
+                                <span class="mod-globe"><i class="bi bi-globe2"></i></span>
+                              }
+                            }
+                          </span>
                           <span class="choice-body">
                             <span class="choice-title">{{ modalidad.nombre | translate }}</span>
                             <span class="choice-desc">{{ modalidad.descripcion | translate }}</span>
                           </span>
                           <span class="choice-price">
                             {{ 'INSCRIPCION.DESDE' | translate }}
-                            {{ getModalidadMinPrice(modalidad) | currency: 'EUR' }}
+                            {{ minPriceByModalidad()[modalidad.id] | currency: 'EUR' }}
                           </span>
                           <span class="choice-check" aria-hidden="true"></span>
                         </button>
@@ -953,10 +907,6 @@ export const PROVINCIAS_ESPANA = [
                       </div>
                     }
 
-                    <div class="form-note mt-3">
-                      <i class="bi bi-info-circle" aria-hidden="true"></i>
-                      <span>{{ 'INSCRIPCION.INFO_FEDME' | translate }}</span>
-                    </div>
                     <p class="form-hint">{{ 'INSCRIPCION.OTRAS_MODALIDADES' | translate }}</p>
                   </div>
 
@@ -1125,6 +1075,199 @@ export const PROVINCIAS_ESPANA = [
               </form>
             </mat-step>
 
+            <!-- PASO 2: DATOS PERSONALES -->
+            <mat-step
+              [stepControl]="personalDataForm"
+              [errorMessage]="'INSCRIPCION.ERROR.REQUERIDO' | translate"
+            >
+              <form [formGroup]="personalDataForm">
+                <ng-template matStepLabel
+                  ><span class="step-ico" aria-hidden="true"
+                    ><i class="bi bi-person"></i></span
+                  >{{ 'INSCRIPCION.PASO2.TITULO' | translate }}</ng-template
+                >
+
+                <div class="form-fields">
+                  <p class="form-group-subtitle">{{ 'INSCRIPCION.GRUPO_IDENTIDAD' | translate }}</p>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
+                        <mat-label>{{ 'INSCRIPCION.NOMBRE' | translate }}</mat-label>
+                        <input matInput formControlName="nombre" required />
+                        @if (personalDataForm.get('nombre')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
+                        <mat-label>{{ 'INSCRIPCION.APELLIDOS' | translate }}</mat-label>
+                        <input matInput formControlName="apellidos" required />
+                        @if (personalDataForm.get('apellidos')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+
+                  <div class="row align-items-start">
+                    <div class="col-md-6">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
+                        <mat-label>{{ 'INSCRIPCION.DNI' | translate }}</mat-label>
+                        <input matInput formControlName="dni" required />
+                        @if (personalDataForm.get('dni')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                      <div
+                        class="gender-field"
+                        [class.gender-field--invalid]="
+                          personalDataForm.get('genero')?.touched &&
+                          personalDataForm.get('genero')?.hasError('required')
+                        "
+                      >
+                        <span class="gender-label">{{ 'INSCRIPCION.GENERO' | translate }} *</span>
+                        <div class="choice-grid choice-grid--gender">
+                          <label
+                            class="choice-card choice-card--gender"
+                            [class.selected]="personalDataForm.get('genero')?.value === 'Mujer'"
+                          >
+                            <input
+                              type="radio"
+                              formControlName="genero"
+                              value="Mujer"
+                              class="choice-input"
+                            />
+                            <span class="choice-icon" aria-hidden="true"><i class="bi bi-gender-female"></i></span>
+                            <span class="choice-title">{{ 'INSCRIPCION.MUJER' | translate }}</span>
+                            <span class="choice-check" aria-hidden="true"></span>
+                          </label>
+                          <label
+                            class="choice-card choice-card--gender"
+                            [class.selected]="personalDataForm.get('genero')?.value === 'Hombre'"
+                          >
+                            <input
+                              type="radio"
+                              formControlName="genero"
+                              value="Hombre"
+                              class="choice-input"
+                            />
+                            <span class="choice-icon" aria-hidden="true"><i class="bi bi-gender-male"></i></span>
+                            <span class="choice-title">{{ 'INSCRIPCION.HOMBRE' | translate }}</span>
+                            <span class="choice-check" aria-hidden="true"></span>
+                          </label>
+                        </div>
+                      </div>
+                      @if (
+                        personalDataForm.get('genero')?.touched &&
+                        personalDataForm.get('genero')?.hasError('required')
+                      ) {
+                        <p class="field-error gender-error">{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</p>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="form-divider"></div>
+                  <p class="form-group-subtitle">{{ 'INSCRIPCION.GRUPO_DIRECCION' | translate }}</p>
+
+                  <div class="row">
+                    <div class="col-md-8">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
+                        <mat-label>{{ 'INSCRIPCION.DOMICILIO' | translate }}</mat-label>
+                        <input matInput formControlName="domicilio" required />
+                        @if (personalDataForm.get('domicilio')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-4">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
+                        <mat-label>{{ 'INSCRIPCION.CP' | translate }}</mat-label>
+                        <input
+                          matInput
+                          formControlName="cp"
+                          maxlength="5"
+                          inputmode="numeric"
+                          required
+                        />
+                        @if (personalDataForm.get('cp')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                        @if (personalDataForm.get('cp')?.hasError('pattern')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.CP' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
+                        <mat-label>{{ 'INSCRIPCION.POBLACION' | translate }}</mat-label>
+                        <input matInput formControlName="poblacion" required />
+                        @if (personalDataForm.get('poblacion')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
+                        <mat-label>{{ 'INSCRIPCION.PROVINCIA' | translate }}</mat-label>
+                        <input
+                          type="text"
+                          matInput
+                          formControlName="provincia"
+                          [matAutocomplete]="auto"
+                          required
+                        />
+                        <mat-autocomplete #auto="matAutocomplete">
+                          @for (option of filteredProvincias$ | async; track option) {
+                            <mat-option [value]="option">{{ option }}</mat-option>
+                          }
+                        </mat-autocomplete>
+                        @if (personalDataForm.get('provincia')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+
+                  <div class="form-divider"></div>
+                  <p class="form-group-subtitle">{{ 'INSCRIPCION.GRUPO_CONTACTO' | translate }}</p>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
+                        <mat-label>{{ 'INSCRIPCION.EMAIL' | translate }}</mat-label>
+                        <input matInput type="email" formControlName="email" required />
+                        @if (personalDataForm.get('email')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                        @if (personalDataForm.get('email')?.hasError('email')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.EMAIL' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-6">
+                      <mat-form-field subscriptSizing="dynamic" appearance="outline" class="w-100">
+                        <mat-label>{{ 'INSCRIPCION.TELEFONO' | translate }}</mat-label>
+                        <input matInput type="tel" formControlName="telefono" required />
+                        @if (personalDataForm.get('telefono')?.hasError('required')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.REQUERIDO' | translate }}</mat-error>
+                        }
+                        @if (personalDataForm.get('telefono')?.hasError('pattern')) {
+                          <mat-error>{{ 'INSCRIPCION.ERROR.TELEFONO' | translate }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </mat-step>
+
             <!-- PASO 3: COMUNICACIONES Y PRIVACIDAD -->
             <mat-step
               [stepControl]="privacyForm"
@@ -1182,20 +1325,6 @@ export const PROVINCIAS_ESPANA = [
                     </div>
                   </details>
 
-                  @if (isMenor()) {
-                    <div
-                      class="alert alert-warning py-2 px-3 small border-warning mb-0"
-                    >
-                      <div class="fw-bold mb-1">
-                        <i class="bi bi-exclamation-triangle-fill me-1"></i>
-                        {{ 'INSCRIPCION.AVISO_MENOR_TITULO' | translate }}
-                      </div>
-                      <div>
-                        {{ 'INSCRIPCION.AVISO_MENOR_TEXTO' | translate }}
-                      </div>
-                    </div>
-                  }
-
                   <div>
                     <mat-checkbox formControlName="aceptarPrivacidad" required>
                       {{ 'INSCRIPCION.PRIVACIDAD_CHECK' | translate }} *
@@ -1222,9 +1351,9 @@ export const PROVINCIAS_ESPANA = [
               >
 
               <div class="mt-3">
-                <h4 class="mb-3">
+                <h2 class="h4 mb-3">
                   {{ 'INSCRIPCION.RESUMEN_DATOS' | translate }}
-                </h4>
+                </h2>
                 <div class="row mb-4">
                   <div class="col-md-6">
                     <p>
@@ -1239,6 +1368,10 @@ export const PROVINCIAS_ESPANA = [
                     <p>
                       <strong>{{ 'INSCRIPCION.EMAIL' | translate }}:</strong>
                       {{ personalDataForm.value.email }}
+                    </p>
+                    <p>
+                      <strong>{{ 'INSCRIPCION.TELEFONO' | translate }}:</strong>
+                      {{ personalDataForm.value.telefono }}
                     </p>
                   </div>
                   <div class="col-md-6">
@@ -1269,9 +1402,9 @@ export const PROVINCIAS_ESPANA = [
                 </div>
 
                 <mat-card class="bg-light p-2 p-md-4 mb-4 border-0">
-                  <h4 class="mb-3 text-center">
+                  <h2 class="h4 mb-3 text-center">
                     {{ 'INSCRIPCION.TOTAL_PAGAR' | translate }}
-                  </h4>
+                  </h2>
                   <div class="d-flex justify-content-between border-bottom py-2">
                     <span>{{ 'INSCRIPCION.CUOTA_BASE' | translate }}</span>
                     <span>{{ cuotaSocioBase | currency: 'EUR' }}</span>
@@ -1317,10 +1450,10 @@ export const PROVINCIAS_ESPANA = [
                 </mat-card>
 
                 <mat-card class="border-primary border p-2 p-md-4 mb-4 shadow-sm">
-                  <h5 class="text-primary mb-3">
+                  <h2 class="h5 text-primary mb-3">
                     <mat-icon class="align-middle me-2">payments</mat-icon
                     >{{ 'INSCRIPCION.INFO_PAGO_TITULO' | translate }}
-                  </h5>
+                  </h2>
                   <p>{{ 'INSCRIPCION.TRANSFERENCIA_INSTRUCCION' | translate }}</p>
                   <div
                     class="bg-dark text-white p-3 rounded text-center fs-5 fw-mono mb-3 iban-container d-flex justify-content-center align-items-center gap-2"
@@ -1359,83 +1492,83 @@ export const PROVINCIAS_ESPANA = [
               </div>
             </mat-step>
           </mat-stepper>
-
-          <div class="form-action-spacer" aria-hidden="true"></div>
-
-          <div class="form-action-bar" [style.bottom.px]="barOffset()">
-            <div class="container">
-              <div class="form-action-inner">
-                <div class="form-action-progress">
-                  <span class="form-action-kicker">
-                    {{
-                      'INSCRIPCION.PASO_PROGRESO'
-                        | translate
-                          : { current: currentStep() + 1, total: totalSteps }
-                    }}
-                    <span class="form-action-title">{{
-                      currentStepTitleKey() | translate
-                    }}</span>
-                  </span>
-                  <span class="form-action-track" aria-hidden="true">
-                    <span
-                      class="form-action-fill"
-                      [style.width.%]="stepProgress()"
-                    ></span>
-                  </span>
-                </div>
-
-                <div class="form-action-buttons">
-                  <button
-                    mat-stroked-button
-                    type="button"
-                    class="form-action-back"
-                    (click)="previousStep()"
-                    [disabled]="currentStep() === 0 || isSending()"
-                  >
-                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                    {{ 'INSCRIPCION.ANTERIOR' | translate }}
-                  </button>
-
-                  @if (isLastStep()) {
-                    <button
-                      mat-flat-button
-                      color="accent"
-                      type="button"
-                      class="form-action-next"
-                      (click)="finalizar()"
-                      [disabled]="isSending()"
-                    >
-                      @if (isSending()) {
-                        <span
-                          class="spinner-border spinner-border-sm me-2"
-                          role="status"
-                          aria-hidden="true"
-                        ></span>
-                        {{ 'INSCRIPCION.ENVIANDO' | translate }}
-                      } @else {
-                        {{ 'INSCRIPCION.FINALIZAR' | translate }}
-                        <i class="bi bi-check2" aria-hidden="true"></i>
-                      }
-                    </button>
-                  } @else {
-                    <button
-                      mat-flat-button
-                      color="primary"
-                      type="button"
-                      class="form-action-next"
-                      (click)="nextStep()"
-                    >
-                      {{ 'INSCRIPCION.SIGUIENTE' | translate }}
-                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                    </button>
-                  }
-                </div>
-              </div>
-            </div>
-          </div>
         }
         </div>
       </div>
+
+      @if (!isSent()) {
+        <div class="form-action-bar">
+          <div class="container">
+            <div class="form-action-inner">
+              <div class="form-action-progress">
+                <span class="form-action-kicker">
+                  {{
+                    'INSCRIPCION.PASO_PROGRESO'
+                      | translate
+                        : { current: currentStep() + 1, total: totalSteps }
+                  }}
+                  <span class="form-action-title">{{
+                    currentStepTitleKey() | translate
+                  }}</span>
+                </span>
+                <span class="form-action-track" aria-hidden="true">
+                  <span
+                    class="form-action-fill"
+                    [style.width.%]="stepProgress()"
+                  ></span>
+                </span>
+              </div>
+
+              <div class="form-action-buttons">
+                <button
+                  mat-stroked-button
+                  type="button"
+                  class="form-action-back"
+                  (click)="previousStep()"
+                  [disabled]="currentStep() === 0 || isSending()"
+                >
+                  <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                  {{ 'INSCRIPCION.ANTERIOR' | translate }}
+                </button>
+
+                @if (isLastStep()) {
+                  <button
+                    mat-flat-button
+                    color="accent"
+                    type="button"
+                    class="form-action-next"
+                    (click)="finalizar()"
+                    [disabled]="isSending()"
+                  >
+                    @if (isSending()) {
+                      <span
+                        class="spinner-border spinner-border-sm me-2"
+                        role="status"
+                        aria-hidden="true"
+                      ></span>
+                      {{ 'INSCRIPCION.ENVIANDO' | translate }}
+                    } @else {
+                      {{ 'INSCRIPCION.FINALIZAR' | translate }}
+                      <i class="bi bi-check2" aria-hidden="true"></i>
+                    }
+                  </button>
+                } @else {
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    type="button"
+                    class="form-action-next"
+                    (click)="nextStep()"
+                  >
+                    {{ 'INSCRIPCION.SIGUIENTE' | translate }}
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
     </div>
   `,
   styles: [
@@ -1495,6 +1628,116 @@ export const PROVINCIAS_ESPANA = [
         border-radius: 999px;
         font-family: 'DM Sans', sans-serif;
       }
+      .categoria-badge {
+        white-space: normal;
+        text-align: left;
+        line-height: 1.35;
+        max-width: 100%;
+        padding: 0.45rem 0.75rem;
+      }
+      .form-group-subtitle {
+        margin: 0 0 0.85rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--sea-700);
+      }
+      .gender-field {
+        position: relative;
+        height: 56px;
+        padding: 5px;
+        margin-bottom: 16px;
+        border: 1px solid var(--sand-300);
+        border-radius: var(--radius-sm);
+        background: var(--sand-50);
+      }
+      .gender-field--invalid {
+        border-color: var(--error, #b3261e);
+      }
+      .gender-label {
+        position: absolute;
+        top: -7px;
+        left: 11px;
+        z-index: 1;
+        padding: 0 5px;
+        font-size: 0.75rem;
+        line-height: 1.1;
+        color: var(--muted);
+        background: linear-gradient(
+          to bottom,
+          var(--white) 0 50%,
+          var(--sand-50) 50% 100%
+        );
+      }
+      .gender-field--invalid .gender-label {
+        color: var(--error, #b3261e);
+      }
+      .gender-error {
+        margin: -12px 0 16px 14px;
+        font-size: 0.75rem;
+      }
+      .choice-grid--gender {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        height: 100%;
+      }
+      .choice-card--gender {
+        flex-direction: row;
+        align-items: center;
+        min-width: 0;
+        height: 100%;
+        padding: 0 0.55rem;
+        gap: 0.35rem;
+        border-width: 1px;
+        border-color: transparent;
+        background: var(--white);
+      }
+      .choice-card--gender .choice-title {
+        min-width: 0;
+        font-size: 0.88rem;
+      }
+      .choice-card--gender:hover {
+        transform: none;
+        border-color: var(--sky);
+      }
+      .choice-card--gender .choice-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 0.82rem;
+      }
+      .choice-card--gender .choice-check {
+        position: static;
+        margin-left: auto;
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+      }
+      @media (min-width: 768px) and (max-width: 991px) {
+        .choice-card--gender .choice-icon {
+          display: none;
+        }
+      }
+      .mod-flags {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-bottom: 0.25rem;
+      }
+      .flag-svg {
+        display: block;
+        border-radius: 2px;
+        box-shadow: 0 0 0 1px rgba(16, 36, 43, 0.14);
+      }
+      .mod-subicon,
+      .mod-globe {
+        display: inline-flex;
+        align-items: center;
+        font-size: 1.05rem;
+        line-height: 1;
+        color: var(--sea-700);
+      }
     `,
   ],
 })
@@ -1529,30 +1772,41 @@ export class InscripcionComponent implements OnInit {
     () => this.stepTitleKeys[this.currentStep()],
   );
 
-  // Lifts the fixed action bar above the site footer when it scrolls into view.
-  barOffset = signal(0);
-
-  @HostListener('window:scroll')
-  @HostListener('window:resize')
-  updateBarOffset(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    const footer = document.querySelector('.site-footer');
-    const overlap = footer
-      ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top)
-      : 0;
-    this.barOffset.set(Math.round(overlap));
-  }
-
   isSending = signal(false);
   isSent = signal(false);
   submittedSummary = signal<SubmittedSummary | null>(null);
   categoriaEdad = signal<'Adulto' | 'Juvenil' | 'Infantil' | null>(null);
 
   tarifas = TARIFAS_LICENCIAS_2027;
+  filteredTarifas = computed<ModalidadLicencia[]>(() => {
+    const cat = this.categoriaEdad();
+    if (!cat) return this.tarifas;
+    return this.tarifas
+      .map((mod) => ({
+        ...mod,
+        categorias: mod.categorias.filter((c) => c.categoria === cat),
+      }))
+      .filter((mod) => mod.categorias.length > 0);
+  });
+  minPriceByModalidad = computed<Record<string, number>>(() => {
+    const cat = this.categoriaEdad();
+    const prices: Record<string, number> = {};
+    for (const mod of this.filteredTarifas()) {
+      const opciones = cat
+        ? (mod.categorias.find((c) => c.categoria === cat)?.opciones ?? [])
+        : mod.categorias.flatMap((c) => c.opciones);
+      prices[mod.id] = opciones.length
+        ? Math.min(...opciones.map((opc) => opc.precio))
+        : 0;
+    }
+    return prices;
+  });
   provincias = PROVINCIAS_ESPANA;
   cuotaSocioBase = CUOTA_SOCIO_BASE;
   suplementoFisica = SUPLEMENTO_TARJETA_FISICA;
   clubIban = CLUB_IBAN;
+  minBirthDate = new Date(1900, 0, 1);
+  maxBirthDate = new Date();
 
   licenciaInfoMap = new Map<string, LicenciaInfo>();
 
@@ -1593,8 +1847,8 @@ export class InscripcionComponent implements OnInit {
     const prevIndex = event.previouslySelectedIndex;
     let formToValidate: FormGroup | null = null;
 
-    if (prevIndex === 0) formToValidate = this.personalDataForm;
-    else if (prevIndex === 1) formToValidate = this.licenciaForm;
+    if (prevIndex === 0) formToValidate = this.licenciaForm;
+    else if (prevIndex === 1) formToValidate = this.personalDataForm;
     else if (prevIndex === 2) formToValidate = this.privacyForm;
 
     if (formToValidate) {
@@ -1618,7 +1872,7 @@ export class InscripcionComponent implements OnInit {
   }
 
   nextStep(): void {
-    const form = [this.personalDataForm, this.licenciaForm, this.privacyForm][
+    const form = [this.licenciaForm, this.personalDataForm, this.privacyForm][
       this.currentStep()
     ];
 
@@ -1649,7 +1903,6 @@ export class InscripcionComponent implements OnInit {
       nombre: ['', Validators.required],
       apellidos: ['', Validators.required],
       genero: ['', Validators.required],
-      fechaNacimiento: [null, Validators.required],
       dni: ['', Validators.required],
       domicilio: ['', Validators.required],
       cp: ['', [Validators.required, Validators.pattern(/^\d{5}$/)]],
@@ -1672,6 +1925,7 @@ export class InscripcionComponent implements OnInit {
 
   private initLicenciaForm() {
     this.licenciaForm = this.fb.group({
+      fechaNacimiento: [null, Validators.required],
       situacion: ['Socio + FEMECV', Validators.required],
       nombreClub: [''],
       imagenLicencia: [null],
@@ -1697,9 +1951,51 @@ export class InscripcionComponent implements OnInit {
     return 'a_adu_base';
   }
 
+  onFechaNacimientoInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const isDelete =
+      event instanceof InputEvent && event.inputType.startsWith('delete');
+    const raw = input.value;
+
+    // Allow typing single-digit day/month followed by '/' (e.g. "1/" -> "01/")
+    const slashPad =
+      !isDelete && raw.endsWith('/')
+        ? raw.replace(/^(\d)\/$/, '0$1/').replace(/^(\d{2}\/)(\d)\/$/, '$10$2/')
+        : raw;
+
+    const digits = slashPad.replace(/\D/g, '').slice(0, 8);
+
+    let formatted = digits;
+    if (digits.length <= 2) {
+      formatted = !isDelete && digits.length === 2 ? `${digits}/` : digits;
+    } else if (digits.length <= 4) {
+      formatted =
+        !isDelete && digits.length === 4
+          ? `${digits.slice(0, 2)}/${digits.slice(2)}/`
+          : `${digits.slice(0, 2)}/${digits.slice(2)}`;
+    } else {
+      formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+    }
+
+    if (input.value !== formatted) {
+      input.value = formatted;
+    }
+
+    const control = this.licenciaForm.get('fechaNacimiento');
+    if (digits.length === 8) {
+      const parsed = parseSpanishDate(formatted);
+      control?.setValue(parsed);
+      if (!parsed) {
+        control?.setErrors({ matDatepickerParse: { text: formatted } });
+      }
+    } else {
+      control?.setValue(null);
+    }
+  }
+
   private setupConditionalValidators() {
     // Detectar categoría de edad para 2027 a partir de la fecha de nacimiento
-    this.personalDataForm
+    this.licenciaForm
       .get('fechaNacimiento')
       ?.valueChanges.subscribe((rawDate) => {
         const cat = this.computeCategoriaEdad(rawDate);
@@ -1797,17 +2093,6 @@ export class InscripcionComponent implements OnInit {
     return 'Infantil';
   }
 
-  getFilteredTarifas(): ModalidadLicencia[] {
-    const cat = this.categoriaEdad();
-    if (!cat) return this.tarifas;
-    return this.tarifas
-      .map((mod) => ({
-        ...mod,
-        categorias: mod.categorias.filter((c) => c.categoria === cat),
-      }))
-      .filter((mod) => mod.categorias.length > 0);
-  }
-
   getSelectedModalidad(): ModalidadLicencia | null {
     const id = this.licenciaForm?.get('licenciaElegida')?.value;
     if (!id) return null;
@@ -1832,15 +2117,6 @@ export class InscripcionComponent implements OnInit {
     return opc.nombre.includes('FEDME')
       ? 'INSCRIPCION.OPCION.FEDME_DESC'
       : 'INSCRIPCION.OPCION.BASE_DESC';
-  }
-
-  getModalidadMinPrice(mod: ModalidadLicencia): number {
-    const opciones = this.categoriaEdad()
-      ? this.getOpcionesFor(mod)
-      : mod.categorias.flatMap((cat) => cat.opciones);
-    return opciones.length
-      ? Math.min(...opciones.map((opc) => opc.precio))
-      : 0;
   }
 
   selectModalidad(mod: ModalidadLicencia): void {
@@ -2025,7 +2301,10 @@ export class InscripcionComponent implements OnInit {
           }
         }
 
-        const personal = { ...this.personalDataForm.value };
+        const personal = {
+          ...this.personalDataForm.value,
+          fechaNacimiento: this.licenciaForm.value.fechaNacimiento,
+        };
         if (personal.dni) {
           personal.dni = personal.dni.toString().trim().toUpperCase();
         }
@@ -2041,11 +2320,13 @@ export class InscripcionComponent implements OnInit {
         const licenciaNombre = this.getLicenciaName(
           this.licenciaForm.value.licenciaElegida,
         );
+        const { fechaNacimiento: _fn, ...licenciaValues } =
+          this.licenciaForm.value;
 
         const formData = {
           personal: personal,
           licencia: {
-            ...this.licenciaForm.value,
+            ...licenciaValues,
             licenciaElegidaNombre: licenciaNombre,
           },
           privacidad: this.privacyForm.value,
@@ -2071,6 +2352,7 @@ export class InscripcionComponent implements OnInit {
           nombreCompleto: `${personal.nombre} ${personal.apellidos}`.trim(),
           dni: personal.dni,
           email: personal.email,
+          telefono: personal.telefono,
           situacionLabel: this.getSituacionLabel(
             this.licenciaForm.value.situacion,
           ),

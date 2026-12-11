@@ -109,17 +109,21 @@
     "BLOCK_FORMATO": "Formato de la licencia",
     "BLOCK_FORMATO_DESC": "Digital al instante o tarjeta física para recoger en el club.",
     "PASO1": {
-      "TITULO": "Datos Personales"
-    },
-    "PASO2": {
       "TITULO": "Modalidad y Licencia"
     },
+    "PASO2": {
+      "TITULO": "Datos Personales"
+    },
     "PASO3": {
-      "TITULO": "Comunicaciones"
+      "TITULO": "Comunicaciones y Privacidad"
     },
     "PASO4": {
       "TITULO": "Resumen y Pago"
     },
+    "GRUPO_IDENTIDAD": "Identidad",
+    "GRUPO_DIRECCION": "Dirección",
+    "GRUPO_CONTACTO": "Contacto",
+    "FECHA_NAC_AYUDA": "Para calcular tu categoría 2027: Adulto (≥18 años), Juvenil (14-17 años), Infantil (0-13 años).",
     "NOMBRE": "Nombre",
     "APELLIDOS": "Apellidos",
     "GENERO": "Género",
@@ -150,7 +154,6 @@
     "SUBIR_AYUDA": "JPG, PNG o PDF · máx. 10 MB",
     "TIPO_LICENCIA": "Tipo de licencia",
     "DESDE": "Desde",
-    "INFO_FEDME": "Habilitación FEDME: Si participas en competiciones y actividades FEDME o utilizas los refugios con descuento. Edades: Adulto (≥18 años), Juvenil (14-17 años), Infantil (0-13 años).",
     "VER_TARIFAS": "Ver todas las tarifas y modalidades 2027",
     "CATEGORIA_DETECTADA": "Categoría 2027 según tu fecha de nacimiento",
     "OTRAS_MODALIDADES": "Para otras modalidades o complementos, especifícalo en el concepto del ingreso.",
@@ -186,6 +189,7 @@
       "EMAIL": "Email no válido",
       "CP": "Introduce un código postal de 5 dígitos",
       "TELEFONO": "Introduce un teléfono válido",
+      "FECHA_INVALIDA": "Introduce una fecha válida (DD/MM/AAAA)",
       "PRIVACIDAD": "Debes aceptar la política de privacidad",
       "TIPO_ARCHIVO": "Tipo de archivo no permitido (solo JPG, PNG o PDF)",
       "TAMANO_ARCHIVO": "El archivo supera el tamaño máximo permitido (10 MB)"
@@ -259,7 +263,7 @@
     },
     "OPCION": {
       "BASE_DESC": "Cobertura base de la modalidad",
-      "FEDME_DESC": "Incluye habilitación FEDME"
+      "FEDME_DESC": "Incluye habilitación FEDME: si participas en competiciones y actividades FEDME o utilizas los refugios con descuento."
     },
     "SITUACION_LEAD": "Cuéntanos tu situación y elige la licencia que necesitas.",
     "MODALIDAD": "Modalidad"

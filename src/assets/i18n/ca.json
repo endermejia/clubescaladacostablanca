@@ -100,17 +100,21 @@
     "EYEBROW": "Temporada 2027",
     "INTRO": "Completa les teves dades, tria la teva llicència i assegura la teva plaça al club. Trigaràs menys de cinc minuts.",
     "PASO1": {
-      "TITULO": "Dades Personals"
-    },
-    "PASO2": {
       "TITULO": "Modalitat i Llicència"
     },
+    "PASO2": {
+      "TITULO": "Dades Personals"
+    },
     "PASO3": {
-      "TITULO": "Comunicacions"
+      "TITULO": "Comunicacions i Privadesa"
     },
     "PASO4": {
       "TITULO": "Resum i Pagament"
     },
+    "GRUPO_IDENTIDAD": "Identitat",
+    "GRUPO_DIRECCION": "Adreça",
+    "GRUPO_CONTACTO": "Contacte",
+    "FECHA_NAC_AYUDA": "Per a calcular la teva categoria 2027: Adult (≥18 anys), Juvenil (14-17 anys), Infantil (0-13 anys).",
     "NOMBRE": "Nom",
     "APELLIDOS": "Cognoms",
     "GENERO": "Gènere",
@@ -140,7 +144,6 @@
     "SUBIR_LICENCIA": "Pujar imatge de la part posterior de la teva llicència 2027 (on figuren les teves dades)",
     "SUBIR_AYUDA": "JPG, PNG o PDF · màx. 10 MB",
     "TIPO_LICENCIA": "Tipus de llicència",
-    "INFO_FEDME": "Habilitació FEDME: Si participes en competicions i activitats FEDME o utilitzes els refugis amb descompte. Edats: Adult (≥18 anys), Juvenil (14-17 anys), Infantil (0-13 anys).",
     "VER_TARIFAS": "Veure totes les tarifes i modalitats 2027",
     "CATEGORIA_DETECTADA": "Categoria 2027 segons la teva data de naixement",
     "OTRAS_MODALIDADES": "Per a altres modalitats o complements, especifica-ho en el concepte de l'ingrés.",
@@ -176,6 +179,7 @@
       "EMAIL": "Email no vàlid",
       "CP": "Introdueix un codi postal de 5 dígits",
       "TELEFONO": "Introdueix un telèfon vàlid",
+      "FECHA_INVALIDA": "Introdueix una data vàlida (DD/MM/AAAA)",
       "PRIVACIDAD": "Has d'acceptar la política de privadesa",
       "TIPO_ARCHIVO": "Tipus de fitxer no permès (només JPG, PNG o PDF)",
       "TAMANO_ARCHIVO": "El fitxer supera la mida màxima permesa (10 MB)"
@@ -259,7 +263,7 @@
     "DESDE": "Des de",
     "OPCION": {
       "BASE_DESC": "Cobertura base de la modalitat",
-      "FEDME_DESC": "Inclou habilitació FEDME"
+      "FEDME_DESC": "Inclou habilitació FEDME: si participes en competicions i activitats FEDME o utilitzes els refugis amb descompte."
     },
     "SITUACION_LEAD": "Explica'ns la teva situació i tria la llicència que necessites.",
     "MODALIDAD": "Modalitat"

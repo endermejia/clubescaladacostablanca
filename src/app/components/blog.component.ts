@@ -118,12 +118,12 @@ const INITIAL_POSTS = 3;
         <div class="join-media">
           <img
             class="join-emblem"
-            src="assets/logo-club-escalador.webp"
+            src="assets/thumbnails/logo-club-escalador.webp"
             [alt]="'blog.join_logo_alt' | translate"
-            width="1000"
-            height="1000"
+            width="800"
+            height="800"
             loading="lazy"
-            (error)="onImageError($event, 'assets/logo.webp')"
+            (error)="onImageError($event, 'assets/logo-club-escalador.webp')"
           />
         </div>
       </article>

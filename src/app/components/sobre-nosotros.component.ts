@@ -1,8 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { NgOptimizedImage } from '@angular/common';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ImageModalComponent } from './image-modal.component';
 import { MapaComarcasComponent } from './mapa-comarcas.component';
 import { getThumbnailPath, handleImageError } from '../utils/image-utils';
 
@@ -33,13 +31,7 @@ interface Member {
             <span class="badge-sun" aria-hidden="true">
               Costa<br />Blanca
             </span>
-            <div
-              class="about-img"
-              role="button"
-              tabindex="0"
-              (click)="openImage('/assets/image.png', 'about.img_caption')"
-              (keydown.enter)="openImage('/assets/image.png', 'about.img_caption')"
-            >
+            <div class="about-img">
               <img
                 [ngSrc]="getThumb('assets/image.png')"
                 alt="Integrantes del Club Escalada Costa Blanca"
@@ -47,9 +39,6 @@ interface Member {
                 sizes="(max-width: 991px) 100vw, 50vw"
                 (error)="onImageError($event, 'assets/image.png')"
               />
-              <span class="zoom-hint" aria-hidden="true">
-                <i class="bi bi-zoom-in"></i>
-              </span>
             </div>
           </div>
         </div>
@@ -174,16 +163,10 @@ interface Member {
         background: var(--white);
         box-shadow: var(--shadow-sm);
       }
-      .about-img:focus-visible {
-        outline: 3px solid var(--orange);
-        outline-offset: 4px;
-      }
     `,
   ],
 })
 export class SobreNosotrosComponent {
-  private modalService = inject(NgbModal);
-  private translate = inject(TranslateService);
 
   public readonly boardMembers: Member[] = [
     {
@@ -266,15 +249,5 @@ export class SobreNosotrosComponent {
 
   public onImageError(event: any, originalSrc: string): void {
     handleImageError(event, originalSrc);
-  }
-
-  public openImage(src: string, captionKey: string): void {
-    const modalRef = this.modalService.open(ImageModalComponent, {
-      centered: true,
-      size: 'lg',
-      windowClass: 'image-zoom-modal',
-    });
-    modalRef.componentInstance.imgSrc = src;
-    modalRef.componentInstance.imgAlt = this.translate.instant(captionKey);
   }
 }

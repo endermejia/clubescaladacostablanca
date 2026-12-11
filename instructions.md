@@ -160,7 +160,6 @@ function doOptions(e) {
 ```typescript
 export const environment = {
   production: false,
-  bloggerUrl: '...',
   scriptUrl: 'LA_URL_QUE_COPIASTE_AQUI'
 };
 ```

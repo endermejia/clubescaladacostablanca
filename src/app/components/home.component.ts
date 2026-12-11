@@ -12,7 +12,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 import { RouterLink } from '@angular/router';
-import { NgOptimizedImage } from '@angular/common';
 import { SectionScrollService } from '../services/section-scroll.service';
 
 @Component({
@@ -24,18 +23,19 @@ import { SectionScrollService } from '../services/section-scroll.service';
     ContactoComponent,
     TranslateModule,
     RouterLink,
-    NgOptimizedImage,
   ],
   template: `
     <section class="hero">
       <div class="hero-media">
         <img
-          ngSrc="assets/hero_climber_alt.jpg"
-          alt="Escalador en la Costa Blanca"
-          fill
-          priority
-          fetchpriority="high"
+          src="assets/hero_climber_alt.webp"
+          srcset="assets/thumbnails/hero_climber_alt.webp 800w, assets/hero_climber_alt.webp 1600w"
           sizes="100vw"
+          alt="Escalador en la Costa Blanca"
+          width="1600"
+          height="1039"
+          fetchpriority="high"
+          decoding="sync"
         />
       </div>
       <div class="hero-scrim"></div>
@@ -150,17 +150,17 @@ export class HomeComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    this.translate.get(['hero.title', 'hero.description']).subscribe((res) => {
-      const title = `Club Escalada Costa Blanca - ${res['hero.title']}`;
+    this.translate.get('hero.description').subscribe((description: string) => {
+      const title = 'Club Escalada Costa Blanca';
       this.titleService.setTitle(title);
       this.metaService.updateTag({
         name: 'description',
-        content: res['hero.description'],
+        content: description,
       });
       this.metaService.updateTag({ property: 'og:title', content: title });
       this.metaService.updateTag({
         property: 'og:description',
-        content: res['hero.description'],
+        content: description,
       });
     });
   }

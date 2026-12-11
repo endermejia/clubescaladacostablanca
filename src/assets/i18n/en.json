@@ -100,17 +100,21 @@
     "EYEBROW": "2027 Season",
     "INTRO": "Fill in your details, choose your licence and secure your place in the club. It takes less than five minutes.",
     "PASO1": {
-      "TITULO": "Personal Data"
-    },
-    "PASO2": {
       "TITULO": "Modality and License"
     },
+    "PASO2": {
+      "TITULO": "Personal Data"
+    },
     "PASO3": {
-      "TITULO": "Communications"
+      "TITULO": "Communications & Privacy"
     },
     "PASO4": {
       "TITULO": "Summary and Payment"
     },
+    "GRUPO_IDENTIDAD": "Identity",
+    "GRUPO_DIRECCION": "Address",
+    "GRUPO_CONTACTO": "Contact",
+    "FECHA_NAC_AYUDA": "Used to determine your 2027 category: Adult (18+), Youth (14-17), Child (0-13).",
     "NOMBRE": "First Name",
     "APELLIDOS": "Last Name",
     "GENERO": "Gender",
@@ -140,7 +144,6 @@
     "SUBIR_LICENCIA": "Upload image of the back of your 2027 license (showing your personal data)",
     "SUBIR_AYUDA": "JPG, PNG or PDF · max. 10 MB",
     "TIPO_LICENCIA": "License type",
-    "INFO_FEDME": "FEDME Enabling: If you participate in FEDME competitions and activities or use mountain huts with a discount. Ages: Adult (18+), Youth (14-17), Child (0-13).",
     "VER_TARIFAS": "View all rates and modalities 2027",
     "CATEGORIA_DETECTADA": "2027 category based on your date of birth",
     "OTRAS_MODALIDADES": "For other modalities or add-ons, please specify them in the transfer concept.",
@@ -176,6 +179,7 @@
       "EMAIL": "Invalid email",
       "CP": "Enter a 5-digit postal code",
       "TELEFONO": "Enter a valid phone number",
+      "FECHA_INVALIDA": "Enter a valid date (DD/MM/YYYY)",
       "PRIVACIDAD": "You must accept the privacy policy",
       "TIPO_ARCHIVO": "File type not allowed (only JPG, PNG or PDF)",
       "TAMANO_ARCHIVO": "File exceeds the maximum allowed size (10 MB)"
@@ -259,7 +263,7 @@
     "DESDE": "From",
     "OPCION": {
       "BASE_DESC": "Base cover for this modality",
-      "FEDME_DESC": "Includes FEDME registration"
+      "FEDME_DESC": "Includes FEDME registration: for FEDME competitions, activities, or discounted mountain huts."
     },
     "SITUACION_LEAD": "Tell us your situation and choose the licence you need.",
     "MODALIDAD": "Modality"

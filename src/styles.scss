@@ -1,6 +1,91 @@
 @use "@angular/material" as mat;
-/* Importing Bootstrap SCSS file. */
-@use "bootstrap/scss/bootstrap";
+
+/* Bootstrap — only the modules used across the app */
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/spinners";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
+
+/* Bootstrap Icons — font-display: swap and only used icons */
+@font-face {
+  font-display: swap;
+  font-family: "bootstrap-icons";
+  src:
+    url("../node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2?2820a3852bdb9a5832199cc61cec4e65") format("woff2"),
+    url("../node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff?2820a3852bdb9a5832199cc61cec4e65") format("woff");
+}
+
+.bi::before,
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  font-family: bootstrap-icons !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -0.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bi-arrow-down::before { content: "\f128"; }
+.bi-arrow-left::before { content: "\f12f"; }
+.bi-arrow-right::before { content: "\f138"; }
+.bi-arrow-up::before { content: "\f148"; }
+.bi-arrow-up-right::before { content: "\f144"; }
+.bi-box-arrow-up-right::before { content: "\f1c5"; }
+.bi-building::before { content: "\f1dd"; }
+.bi-calendar3::before { content: "\f214"; }
+.bi-card-checklist::before { content: "\f224"; }
+.bi-check2::before { content: "\f272"; }
+.bi-chevron-left::before { content: "\f284"; }
+.bi-chevron-right::before { content: "\f285"; }
+.bi-cloud-arrow-up::before { content: "\f297"; }
+.bi-credit-card-2-front::before { content: "\f2da"; }
+.bi-envelope-at::before { content: "\f84c"; }
+.bi-exclamation-triangle-fill::before { content: "\f33a"; }
+.bi-facebook::before { content: "\f344"; }
+.bi-gender-female::before { content: "\f642"; }
+.bi-gender-male::before { content: "\f643"; }
+.bi-geo-alt-fill::before { content: "\f3e7"; }
+.bi-github::before { content: "\f3ed"; }
+.bi-globe2::before { content: "\f3ef"; }
+.bi-info-circle::before { content: "\f431"; }
+.bi-instagram::before { content: "\f437"; }
+.bi-list::before { content: "\f479"; }
+.bi-paperclip::before { content: "\f4b3"; }
+.bi-people::before { content: "\f4d0"; }
+.bi-people-fill::before { content: "\f4cf"; }
+.bi-person::before { content: "\f4e1"; }
+.bi-person-badge::before { content: "\f4d3"; }
+.bi-person-vcard::before { content: "\f8c9"; }
+.bi-phone::before { content: "\f4e7"; }
+.bi-receipt::before { content: "\f50f"; }
+.bi-send-fill::before { content: "\f6b9"; }
+.bi-shield-check::before { content: "\f52f"; }
+.bi-sun-fill::before { content: "\f5a1"; }
+.bi-x-lg::before { content: "\f659"; }
 
 /* ============================================================
    CLUB ESCALADA COSTA BLANCA — DESIGN SYSTEM
@@ -131,7 +216,7 @@ body {
 
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -1214,39 +1299,11 @@ p {
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-card);
-    cursor: zoom-in;
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.9s var(--ease);
-    }
-
-    &:hover img {
-      transform: scale(1.04);
-    }
-
-    .zoom-hint {
-      position: absolute;
-      right: 1rem;
-      bottom: 1rem;
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--yellow);
-      color: var(--sea-950);
-      font-size: 1.15rem;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
-    }
-
-    &:hover .zoom-hint {
-      opacity: 1;
-      transform: translateY(0);
     }
   }
 
@@ -1643,6 +1700,7 @@ p {
     color: var(--sky);
   }
 
+  .footer-heading,
   h5 {
     margin: 0 0 1.2rem;
     font-size: 0.7rem;
@@ -1873,6 +1931,7 @@ p {
   background: var(--white);
   box-shadow: var(--shadow-sm);
 
+  h2,
   h3 {
     margin: 0 0 1.2rem;
     padding-bottom: 0.9rem;
@@ -1905,6 +1964,7 @@ p {
       object-fit: cover;
     }
 
+    h3,
     h4 {
       margin: 0 0 0.15rem;
       font-size: 0.9rem;
@@ -1924,6 +1984,7 @@ p {
       background: var(--sand-100);
       box-shadow: inset 3px 0 0 var(--orange);
 
+      h3,
       h4 {
         color: var(--sea-900);
       }
@@ -1949,7 +2010,9 @@ p {
    ============================================================ */
 .form-page {
   position: relative;
-  padding: calc(var(--nav-h) + 3rem) 0 clamp(3rem, 6vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--nav-h) + 3rem) 0 0;
   background: var(--sand-50);
   min-height: 100vh;
 
@@ -1964,9 +2027,11 @@ p {
     pointer-events: none;
   }
 
-  .container {
+  > .container {
     position: relative;
     z-index: 1;
+    flex: 1 0 auto;
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 }
 
@@ -2730,18 +2795,13 @@ body.menu-open {
 }
 
 /* ============================================================
-   INSCRIPCIÓN — fixed step bar
+   INSCRIPCIÓN — sticky step bar (pure CSS)
    ============================================================ */
-.form-action-spacer {
-  height: 100px;
-}
-
 .form-action-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
+  position: sticky;
   bottom: 0;
   z-index: 1030;
+  width: 100%;
   padding: 0.7rem 0 calc(0.7rem + env(safe-area-inset-bottom, 0px));
   background: var(--white);
   border-top: 1px solid var(--sand-200);
@@ -2857,10 +2917,6 @@ body.menu-open {
 }
 
 @media (max-width: 599px) {
-  .form-action-spacer {
-    height: 132px;
-  }
-
   .form-action-inner {
     flex-direction: column;
     align-items: stretch;
@@ -2895,41 +2951,6 @@ body.menu-open {
     top: 1rem;
     color: var(--yellow);
   }
-}
-
-/* Image modal */
-.image-zoom-modal .modal-content {
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--sea-950);
-  overflow: hidden;
-  box-shadow: var(--shadow-lift);
-}
-.image-zoom-modal .modal-header {
-  border-bottom: 0;
-  padding: 0.7rem 1rem 0.2rem;
-}
-.image-zoom-modal .btn-close {
-  filter: invert(1) grayscale(1) brightness(1.6);
-  opacity: 0.7;
-  border-radius: 50%;
-  padding: 0.7rem;
-
-  &:hover {
-    opacity: 1;
-    background-color: rgba(255, 255, 255, 0.12);
-  }
-}
-.image-zoom-modal .modal-body {
-  padding: 0.5rem 1rem 1rem;
-}
-.image-zoom-modal .modal-footer {
-  border-top: 0;
-  background: var(--sea-950);
-  color: var(--sky);
-}
-.image-zoom-modal .modal-footer p {
-  color: var(--sky) !important;
 }
 
 /* ============================================================

@@ -8,12 +8,12 @@ import {
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { NgOptimizedImage, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import {
   LanguageService,
   SUPPORTED_LANGUAGES,
 } from './services/language.service';
-import { getThumbnailPath, handleImageError } from './utils/image-utils';
+import { handleImageError } from './utils/image-utils';
 import { SectionScrollService } from './services/section-scroll.service';
 
 @Component({
@@ -36,11 +36,10 @@ import { SectionScrollService } from './services/section-scroll.service';
           aria-label="Ir a la página de inicio"
         >
           <img
-            [ngSrc]="getThumbnailPath('assets/logo.webp')"
+            src="assets/logo-sm.webp"
             alt="Club Escalada Costa Blanca"
             width="46"
             height="46"
-            priority
             fetchpriority="high"
             (error)="onImageError($event, 'assets/logo.webp')"
           />
@@ -149,10 +148,11 @@ import { SectionScrollService } from './services/section-scroll.service';
           <div class="col-lg-5">
             <a class="navbar-brand" routerLink="/" aria-label="Inicio">
               <img
-                [ngSrc]="getThumbnailPath('assets/logo.webp')"
+                src="assets/logo-sm.webp"
                 alt="Club Escalada Costa Blanca"
                 height="52"
                 width="52"
+                loading="lazy"
                 (error)="onImageError($event, 'assets/logo.webp')"
               />
               <span class="brand-lockup">
@@ -164,7 +164,7 @@ import { SectionScrollService } from './services/section-scroll.service';
           </div>
 
           <div class="col-6 col-lg-3">
-            <h5>{{ 'footer.collab' | translate }}</h5>
+            <h2 class="footer-heading">{{ 'footer.collab' | translate }}</h2>
             <a
               href="https://femecv.com"
               target="_blank"
@@ -172,16 +172,18 @@ import { SectionScrollService } from './services/section-scroll.service';
               class="d-inline-block footer-links"
             >
               <img
-                src="https://www.femecv.com/themes/custom/femecv/img/femecv-blanco.svg"
+                src="assets/femecv-blanco.svg"
                 alt="FEMECV"
+                width="287"
                 height="64"
-                [style.max-width.%]="100"
+                loading="lazy"
+                style="height: 64px; width: auto; max-width: 100%"
               />
             </a>
           </div>
 
           <div class="col-6 col-lg-4">
-            <h5>{{ 'footer.follow' | translate }}</h5>
+            <h2 class="footer-heading">{{ 'footer.follow' | translate }}</h2>
             <div class="social-icons">
               @for (item of contact.items; track item.name) {
                 <a
@@ -211,7 +213,7 @@ import { SectionScrollService } from './services/section-scroll.service';
     </footer>
   `,
   standalone: true,
-  imports: [RouterModule, TranslateModule, NgOptimizedImage],
+  imports: [RouterModule, TranslateModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
@@ -262,10 +264,6 @@ export class AppComponent {
       },
     ],
   };
-
-  public getThumbnailPath(src: string): string {
-    return getThumbnailPath(src);
-  }
 
   public onImageError(event: any, originalSrc: string): void {
     handleImageError(event, originalSrc);
