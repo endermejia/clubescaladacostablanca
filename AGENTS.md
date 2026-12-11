@@ -17,7 +17,7 @@ There is **no lint step, no CI workflow, and no typecheck script**. The real gat
 ## Docs that lie (trust the code)
 
 - `README.md` says env files are gitignored and to copy `environment.sample.ts`. **Wrong**: the sample file doesn't exist, and `src/app/environments/environment.ts` / `environment.prod.ts` are committed (the `.gitignore` entries for them are commented out).
-- Production builds file-replace `environment.ts` → `environment.prod.ts` (`angular.json`); development/serve use `environment.ts`. Both define `bloggerUrl` and `scriptUrl`.
+- Production builds file-replace `environment.ts` → `environment.prod.ts` (`angular.json`); development/serve use `environment.ts`. Both define `scriptUrl`.
 - `instructions.md` (Spanish) is the setup guide for the registration form's backend: `InscripcionService` POSTs JSON to a Google Apps Script web app (`environment.scriptUrl`) that appends to a Google Sheet. **The sheet's column order in that script must stay in sync with the form payload.**
 
 ## Architecture
@@ -25,7 +25,7 @@ There is **no lint step, no CI workflow, and no typecheck script**. The real gat
 - Entry points: `src/main.ts` (browser), `src/main.server.ts` + `src/server.ts` (SSR), `src/app/app.routes.ts` (lazy `loadComponent` routes: `/`, `post/:id`, `inscripcion`).
 - **Zoneless** change detection (`provideZonelessChangeDetection` in `app.config.ts`) — don't introduce zone.js/NgZone workarounds; use signals (existing pattern: `signal()` in services/components).
 - Standalone components with **inline templates and styles** (SCSS via Angular schematics default). Component style budget is 5KB warn / 10KB error — inline styles count toward it.
-- Blog content is fetched at runtime from a Blogger feed by `BlogService`: JSONP in the browser, plain HTTP GET on the server (platform-split), with HTML rewriting for `target="_blank"` and image-URL width optimization.
+- Blog content lives in `src/assets/posts/`: `index.json` holds the metadata (id, dates, title, summary, images, `contentFile`), each post is a sibling `.md` file, and its images live in `src/assets/posts/media/`. `BlogService` renders Markdown with `marked`; the loader is platform-split (`FileBlogPostLoader` on the server, `HttpBlogPostLoader` in the browser) and the rendered result is handed to the client through `TransferState`, so post pages work under SSR without a hydration flash. Only the requested post's Markdown is rendered on article pages.
 
 ## SSR gotchas
 
@@ -37,7 +37,7 @@ All user-facing strings go through ngx-translate. Keys live in `src/assets/i18n/
 
 ## Images
 
-Local images are rendered through `getThumbnailPath()` (`src/app/utils/image-utils.ts`), which expects a sibling `thumbnails/` directory produced by `npm run optimize-images`. HTTP URLs and `logo-header.webp` pass through untouched. `handleImageError` falls back to the original. Hero image uses `NgOptimizedImage`.
+Local images are rendered through `getThumbnailPath()` (`src/app/utils/image-utils.ts`), which expects a sibling `thumbnails/` directory produced by `npm run optimize-images`. HTTP URLs and `logo-header.webp` pass through untouched. `handleImageError` falls back to the original. Hero image uses `NgOptimizedImage`. Blog post images under `src/assets/posts/media/` are used directly (no thumbnails).
 
 ## Tooling quirks
 

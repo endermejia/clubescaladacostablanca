@@ -1,5 +1,6 @@
 {
   "general": {
+    "skip": "Skip to content",
     "home": "Home"
   },
   "nav": {
@@ -13,34 +14,54 @@
     "subtitle": "Costa Blanca",
     "description": "For climbing compatible with the environment.",
     "cta_news": "Latest News",
-    "cta_join": "Become a Member"
+    "cta_join": "Become a Member",
+    "eyebrow": "Costa Blanca · Alicante & La Safor",
+    "aside_eyebrow": "2027 season",
+    "aside_title": "Membership and licence",
+    "aside_text": "Online sign-up in under five minutes.",
+    "aside_price": "15 €",
+    "aside_price_label": "club fee",
+    "aside_cta": "See registration",
+    "scroll": "Discover the club"
   },
   "blog": {
+    "eyebrow": "01 — News",
     "title": "Club News",
     "subtitle": "Regulations, performances and latest news from our activities across Costa Blanca.",
     "load_more": "Load more posts",
     "load_less": "Show less",
     "prev": "Previous",
     "next": "Next",
-    "others": "Other posts",
+
+    "publications": "Publications",
+    "current": "Current",
+    "loading": "Loading article…",
     "read_more": "Read article",
+    "kicker": "News",
+    "join_eyebrow": "Become a member",
+    "join_logo_alt": "Historic logo of the Costa Blanca Climbing Club",
     "join_title": "Committed to climbing in the Costa Blanca?",
     "join_desc": "Become a member and support us in creating agreements with environmental institutions to regulate and protect our climbing areas.",
     "join_btn": "Join the Club!"
   },
   "about": {
+    "eyebrow": "02 — The community",
     "title": "About the Club",
     "subtitle": "Much more than an association — we are a community of rock lovers.",
     "img_caption": "Board of Directors at Puig Campana",
+    "map_title": "Map of the Costa Blanca regions",
+    "map_hint": "Hover (or tap) a region to meet its representative.",
     "eco_title": "For climbing compatible with the environment.",
     "eco_p1": "We are a community committed to responsible climbing and respect for the environment.",
     "eco_p2": "Our passion for this sport goes hand in hand with the care of the natural areas where we practice it. Collaborating with local organizations and authorities to ensure a balance between the enjoyment of climbing and the preservation of the environment.",
     "eco_p3": "Join us in our quest for conscious and respectful adventure in the beautiful Costa Blanca.",
+    "board_eyebrow": "Team",
     "board_title": "Board of Directors",
     "board_pres_desc": "President and representative for Alacantí",
     "board_vp_desc": "Vice President and contact with",
     "board_sec_desc": "Secretary",
     "board_tres_desc": "Treasurer",
+    "vocal_eyebrow": "Territory",
     "vocal_title": "Representatives",
     "vocal_ma_desc": "Representative for Marina Alta",
     "vocal_mb_desc": "Representative for Marina Baixa",
@@ -53,6 +74,7 @@
     "vocal_sa_desc": "Representative for La Safor"
   },
   "contact": {
+    "eyebrow": "03 — Contact",
     "title": "Join the Club",
     "subtitle": "Any questions? Want to learn more about becoming a member? We are here to help.",
     "info_title": "Contact Information",
@@ -63,20 +85,32 @@
     "form_email": "Email",
     "form_phone": "Phone",
     "form_message": "Message",
-    "form_send": "Send message"
+    "form_send": "Send message",
+    "phone_note": "Write to us by email or social media and we will reply as soon as possible."
   },
   "footer": {
     "tagline": "Passion for rock, commitment to the mountain. The reference climbing club in Costa Blanca.",
     "collab": "We collaborate with:",
     "follow": "Follow us",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "made": "Made by and for climbers"
   },
   "INSCRIPCION": {
     "TITULO": "Registration Form C.E.C.B. 2027",
-    "PASO1": { "TITULO": "Personal Data" },
-    "PASO2": { "TITULO": "Modality and License" },
-    "PASO3": { "TITULO": "Communications" },
-    "PASO4": { "TITULO": "Summary and Payment" },
+    "EYEBROW": "2027 Season",
+    "INTRO": "Fill in your details, choose your licence and secure your place in the club. It takes less than five minutes.",
+    "PASO1": {
+      "TITULO": "Personal Data"
+    },
+    "PASO2": {
+      "TITULO": "Modality and License"
+    },
+    "PASO3": {
+      "TITULO": "Communications"
+    },
+    "PASO4": {
+      "TITULO": "Summary and Payment"
+    },
     "NOMBRE": "First Name",
     "APELLIDOS": "Last Name",
     "GENERO": "Gender",
@@ -92,15 +126,19 @@
     "TELEFONO": "Phone number",
     "SIGUIENTE": "Next",
     "ANTERIOR": "Previous",
+    "PASO_PROGRESO": "Step {{current}} of {{total}}",
     "SITUACION_PREGUNTA": "What is your situation?",
     "SITUACION": {
-      "NUEVA": "New membership",
-      "RENOVACION": "Renewal",
-      "OTRO_CLUB": "Coming from another club (already licensed)",
-      "NO_FEDERARME": "I don't want a license (Member only)"
+      "FEMECV": "Member + FEMECV licence",
+      "FEMECV_DESC": "Join CECB and process your FEMECV licence, whether it is your first one or a renewal.",
+      "OTRO_CLUB": "Member + federated elsewhere",
+      "OTRO_CLUB_DESC": "You already hold a FEMECV licence through another club and want to join CECB.",
+      "NO_FEDERARME": "Member only, no FEMECV licence",
+      "NO_FEDERARME_DESC": "Join CECB without a FEMECV licence."
     },
     "NOMBRE_CLUB": "Origin club name",
     "SUBIR_LICENCIA": "Upload image of the back of your 2027 license (showing your personal data)",
+    "SUBIR_AYUDA": "JPG, PNG or PDF · max. 10 MB",
     "TIPO_LICENCIA": "License type",
     "INFO_FEDME": "FEDME Enabling: If you participate in FEDME competitions and activities or use mountain huts with a discount. Ages: Adult (18+), Youth (14-17), Child (0-13).",
     "VER_TARIFAS": "View all rates and modalities 2027",
@@ -111,7 +149,9 @@
     "FORMATO_LICENCIA": "License format",
     "FORMATO": {
       "DIGITAL": "Digital",
-      "FISICO": "Physical"
+      "DIGITAL_DESC": "0 € · Available instantly",
+      "FISICO": "Physical",
+      "FISICO_DESC": "+2 € · Physical card, collected at the club"
     },
     "SUBIR_DNI_MENOR": "Minor's ID or Family Book",
     "SUBIR_ACREDITACION_PADRE": "Parent/Guardian Proof (ID or Family Book)",
@@ -168,9 +208,7 @@
     "NUEVA_INSCRIPCION": "Register another member",
     "ERROR_ENVIO": "There was an error sending the registration. Please try again later.",
     "ERROR_FORMULARIO": "Please complete all required fields.",
-
     "Adulto": "Adult",
-
     "Juvenil": "Youth",
     "Infantil": "Child",
     "LICENCIAS": {
@@ -208,6 +246,22 @@
         "TITULO": "Modality C",
         "DESC": "Worldwide Coverage (up to 7000m)"
       }
-    }
+    },
+    "BLOCK_PERSONAL": "Personal details",
+    "BLOCK_PERSONAL_DESC": "How we identify you at the club and the federation.",
+    "BLOCK_CONTACT": "Contact and address",
+    "BLOCK_CONTACT_DESC": "So we can send your licence and important club notices.",
+    "BLOCK_SITUACION_DESC": "Choose the option that best describes you.",
+    "BLOCK_LICENCIA": "Choose your licence",
+    "BLOCK_LICENCIA_DESC": "The price depends on cover and your age category.",
+    "BLOCK_FORMATO": "Licence format",
+    "BLOCK_FORMATO_DESC": "Instant digital or a physical card collected at the club.",
+    "DESDE": "From",
+    "OPCION": {
+      "BASE_DESC": "Base cover for this modality",
+      "FEDME_DESC": "Includes FEDME registration"
+    },
+    "SITUACION_LEAD": "Tell us your situation and choose the licence you need.",
+    "MODALIDAD": "Modality"
   }
 }

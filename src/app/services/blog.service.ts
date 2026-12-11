@@ -1,84 +1,126 @@
-import { Injectable, signal, Inject, PLATFORM_ID } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { isPlatformBrowser } from '@angular/common';
-import { map, Observable } from 'rxjs';
-import { environment } from '../environments/environment';
-import { BlogData, Post, BloggerFeedResponse } from '../models/blogger.model';
+import {
+  Inject,
+  Injectable,
+  InjectionToken,
+  PendingTasks,
+  TransferState,
+  makeStateKey,
+  signal,
+} from '@angular/core';
+import { marked } from 'marked';
+import { Observable, defer, finalize, map, of, shareReplay, tap } from 'rxjs';
+import { BlogPostLoader, LocalPostRecord, Post } from '../models/post.model';
+
+export const BLOG_POST_LOADER = new InjectionToken<BlogPostLoader>(
+  'BLOG_POST_LOADER',
+);
+
+const POSTS_INDEX_KEY = makeStateKey<LocalPostRecord[]>('blog-posts-index');
 
 @Injectable({
   providedIn: 'root',
 })
 export class BlogService {
-  private static readonly IMG_SRC_REGEX = /<img[^>]+src="([^">]+)"/g;
   public posts = signal<Post[]>([]);
+  private postsRequest?: Observable<Post[]>;
 
   constructor(
-    private http: HttpClient,
-    @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(BLOG_POST_LOADER) private postLoader: BlogPostLoader,
+    private pendingTasks: PendingTasks,
+    private transferState: TransferState,
   ) {}
 
   public getPosts(): Observable<Post[]> {
-    const url = `${environment.bloggerUrl}?alt=json`;
-    const obs$ = isPlatformBrowser(this.platformId)
-      ? this.http.jsonp<BloggerFeedResponse>(url, 'callback')
-      : this.http.get<BloggerFeedResponse>(url);
+    this.postsRequest ??= defer(() => {
+      if (this.transferState.hasKey(POSTS_INDEX_KEY)) {
+        return of(
+          this.transferState.get(POSTS_INDEX_KEY, []).map(toPostMetadata),
+        );
+      }
 
-    return obs$.pipe(
-      map((response: BloggerFeedResponse) => {
-        return (response.feed.entry || []).map((entry) => {
-          const content = entry.content.$t;
-          return {
-            id: entry.id.$t.split('post-')[1],
-            published: entry.published.$t,
-            updated: entry.updated.$t,
-            title: entry.title.$t,
-            content: content.replace(
-              /<a href/g,
-              '<a target="_blank" rel="noopener" href',
-            ),
-            url: entry.link.find((l) => l.rel === 'alternate')?.href ?? '',
-            author: {
-              displayName: entry.author[0].name.$t,
-              image: {
-                url: entry.author[0].gd$image?.src ?? '',
-              },
-            },
-            labels: entry.category?.map((c) => c.term) ?? [],
-            images: Array.from(
-              content.matchAll(BlogService.IMG_SRC_REGEX),
-              (match) => ({
-                url: this.optimizeBloggerImageUrl(match[1], 640),
-              }),
-            ),
-          } as Post;
-        });
-      }),
-    );
+      const cleanup = this.pendingTasks.add();
+      return this.postLoader.getIndex().pipe(
+        tap((records) => this.transferState.set(POSTS_INDEX_KEY, records)),
+        map((records) => records.map(toPostMetadata)),
+        finalize(cleanup),
+      );
+    }).pipe(shareReplay(1));
+
+    return this.postsRequest;
   }
 
-  private optimizeBloggerImageUrl(url: string, width: number): string {
-    if (
-      !url ||
-      (!url.includes('blogger.googleusercontent.com') &&
-        !url.includes('bp.blogspot.com'))
-    ) {
-      return url;
+  public loadPostContent(postId: string): void {
+    const post = this.posts().find((p) => p.id === postId);
+    if (!post || post.content) {
+      return;
     }
-    // Blogger URLs often have /s1600/ or similar. Replace with /w{width}/
-    return url
-      .replace(/\/s\d+\//, `/w${width}/`)
-      .replace(/\/s\d+-/, `/w${width}-`);
+
+    const contentKey = makeStateKey<string>(`blog-post-content-${post.id}`);
+    if (this.transferState.hasKey(contentKey)) {
+      this.setContent(post.id, this.transferState.get(contentKey, ''));
+      return;
+    }
+
+    const cleanup = this.pendingTasks.add();
+    this.postLoader
+      .getMarkdown(post.contentFile)
+      .pipe(
+        map((markdown) => this.renderMarkdown(markdown)),
+        tap((html) => this.transferState.set(contentKey, html)),
+        finalize(cleanup),
+      )
+      .subscribe({
+        next: (html) => this.setContent(post.id, html),
+        error: (error) => console.error('Could not load post content', error),
+      });
   }
 
   public getPreviousPostId(postId?: string): string | undefined {
-    const posts = this.posts();
-    const index = posts.findIndex((post) => post.id === postId);
-    return posts[index - 1]?.id;
+    return this.getAdjacentPostId(postId, -1);
   }
 
   public getNextPostId(postId?: string): string | undefined {
+    return this.getAdjacentPostId(postId, 1);
+  }
+
+  private getAdjacentPostId(
+    postId: string | undefined,
+    offset: number,
+  ): string | undefined {
     const posts = this.posts();
     const index = posts.findIndex((post) => post.id === postId);
-    return posts[index + 1]?.id;
+    return posts[index + offset]?.id;
   }
+
+  private setContent(postId: string, content: string): void {
+    this.posts.update((posts) =>
+      posts.map((post) => (post.id === postId ? { ...post, content } : post)),
+    );
+  }
+
+  private renderMarkdown(markdown: string): string {
+    const content = marked.parse(markdown, {
+      gfm: true,
+      breaks: false,
+      async: false,
+    });
+
+    return content
+      .replace(
+        /<a href="(https?:\/\/[^"]+)"/g,
+        '<a target="_blank" rel="noopener noreferrer" href="$1"',
+      )
+      .replace(/<p>\s*(<img [^>]*>)\s*<\/p>/g, (_match, image: string) => {
+        const alt = /alt="([^"]*)"/.exec(image)?.[1] ?? '';
+        if (!alt) {
+          return `<figure>${image}</figure>`;
+        }
+
+        return `<figure>${image.replace(/alt="([^"]*)"/, 'alt=""')}<figcaption>${alt}</figcaption></figure>`;
+      });
+  }
+}
+
+function toPostMetadata(record: LocalPostRecord): Post {
+  return { ...record, content: '' };
 }

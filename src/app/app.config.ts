@@ -8,7 +8,6 @@ import {
   provideHttpClient,
   withFetch,
   withInterceptorsFromDi,
-  withJsonpSupport,
 } from '@angular/common/http';
 import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
 import {
@@ -18,6 +17,8 @@ import {
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { routes } from './app.routes';
+import { BLOG_POST_LOADER } from './services/blog.service';
+import { HttpBlogPostLoader } from './services/http-blog-post.loader';
 
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
@@ -31,14 +32,13 @@ export const appConfig: ApplicationConfig = {
       routes,
       withInMemoryScrolling({
         scrollPositionRestoration: 'top',
-        anchorScrolling: 'enabled',
       }),
     ),
-    provideHttpClient(
-      withFetch(),
-      withInterceptorsFromDi(),
-      withJsonpSupport(),
-    ),
+    provideHttpClient(withFetch(), withInterceptorsFromDi()),
+    {
+      provide: BLOG_POST_LOADER,
+      useClass: HttpBlogPostLoader,
+    },
     provideClientHydration(),
     provideAnimationsAsync(),
     {

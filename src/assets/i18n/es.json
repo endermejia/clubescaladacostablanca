@@ -1,5 +1,6 @@
 {
   "general": {
+    "skip": "Saltar al contenido",
     "home": "Inicio"
   },
   "nav": {
@@ -13,34 +14,54 @@
     "subtitle": "Costa Blanca",
     "description": "Por una escalada compatible con el medio.",
     "cta_news": "Ver Actualidad",
-    "cta_join": "Hazte Socio"
+    "cta_join": "Hazte Socio",
+    "eyebrow": "Costa Blanca · Alicante y La Safor",
+    "aside_eyebrow": "Temporada 2027",
+    "aside_title": "Licencias y cuota de socio",
+    "aside_text": "Alta online en menos de cinco minutos.",
+    "aside_price": "15 €",
+    "aside_price_label": "cuota de socio",
+    "aside_cta": "Ver inscripción",
+    "scroll": "Descubre el club"
   },
   "blog": {
+    "eyebrow": "01 — Actualidad",
     "title": "Actualidad del Club",
     "subtitle": "Regulaciones, actuaciones y últimas noticias de nuestras actividades por la Costa Blanca.",
     "load_more": "Ver más publicaciones",
     "load_less": "Ver menos",
     "prev": "Anterior",
     "next": "Siguiente",
-    "others": "Otras publicaciones",
+
+    "publications": "Publicaciones",
+    "current": "Actual",
+    "loading": "Cargando artículo…",
     "read_more": "Leer artículo",
+    "kicker": "Noticia",
+    "join_eyebrow": "Hazte socio",
+    "join_logo_alt": "Logotipo histórico del Club Escalada Costa Blanca",
     "join_title": "¿Comprometido con la escalada en la Costa Blanca?",
     "join_desc": "Hazte socio y apóyanos en la creación de acuerdos con las instituciones medioambientales para regular y proteger nuestras zonas de escalada.",
     "join_btn": "Únete al Club!"
   },
   "about": {
+    "eyebrow": "02 — La comunidad",
     "title": "Conoce el Club",
     "subtitle": "Mucho más que una asociación, somos una comunidad de amantes de la roca.",
     "img_caption": "Junta Directiva en el Puig Campana",
+    "map_title": "Mapa de las comarcas de la Costa Blanca",
+    "map_hint": "Pasa el cursor (o toca) una comarca para conocer a su vocal.",
     "eco_title": "Por una escalada compatible con el medio.",
     "eco_p1": "Somos una comunidad comprometida con la escalada responsable y el respeto por el medio ambiente.",
     "eco_p2": "Nuestra pasión por este deporte va de la mano con el cuidado de las zonas naturales donde lo practicamos. Colaborando con organizaciones locales y autoridades para asegurar un equilibrio entre el disfrute de la escalada y la preservación del entorno.",
     "eco_p3": "Únete a nosotros en nuestra búsqueda de aventura consciente y respetuosa en la hermosa Costa Blanca.",
+    "board_eyebrow": "Equipo",
     "board_title": "Junta Directiva",
     "board_pres_desc": "Presidente y vocal del Alacantí",
     "board_vp_desc": "Vicepresidente y contacto con la",
     "board_sec_desc": "Secretaria",
     "board_tres_desc": "Tesorero",
+    "vocal_eyebrow": "Territorio",
     "vocal_title": "Vocales",
     "vocal_ma_desc": "Vocal de la Marina Alta",
     "vocal_mb_desc": "Vocal de la Marina Baixa",
@@ -53,6 +74,7 @@
     "vocal_sa_desc": "Vocal de la Safor"
   },
   "contact": {
+    "eyebrow": "03 — Contacto",
     "title": "Únete al Club",
     "subtitle": "¿Tienes alguna duda? ¿Quieres informarte sobre cómo ser socio? Estamos aquí para ayudarte.",
     "info_title": "Información de Contacto",
@@ -63,20 +85,41 @@
     "form_email": "Email",
     "form_phone": "Teléfono",
     "form_message": "Mensaje",
-    "form_send": "Enviar mensaje!"
+    "form_send": "Enviar mensaje!",
+    "phone_note": "Escríbenos por email o redes sociales y te responderemos lo antes posible."
   },
   "footer": {
     "tagline": "Pasión por la roca, compromiso con la montaña. El club de referencia en la Costa Blanca.",
     "collab": "Colaboramos con:",
     "follow": "Síguenos",
-    "rights": "Todos los derechos reservados."
+    "rights": "Todos los derechos reservados.",
+    "made": "Hecho por y para escaladores"
   },
   "INSCRIPCION": {
     "TITULO": "Formulario de Inscripción C.E.C.B. 2027",
-    "PASO1": { "TITULO": "Datos Personales" },
-    "PASO2": { "TITULO": "Modalidad y Licencia" },
-    "PASO3": { "TITULO": "Comunicaciones" },
-    "PASO4": { "TITULO": "Resumen y Pago" },
+    "EYEBROW": "Temporada 2027",
+    "INTRO": "Completa tus datos, elige tu licencia y asegura tu plaza en el club. Tardarás menos de cinco minutos.",
+    "BLOCK_PERSONAL": "Datos personales",
+    "BLOCK_PERSONAL_DESC": "Cómo te identificamos en el club y en la federación.",
+    "BLOCK_CONTACT": "Contacto y domicilio",
+    "BLOCK_CONTACT_DESC": "Para enviarte la licencia y los avisos importantes del club.",
+    "BLOCK_SITUACION_DESC": "Elige la opción que mejor describa tu caso.",
+    "BLOCK_LICENCIA": "Elige tu licencia",
+    "BLOCK_LICENCIA_DESC": "El precio depende de la cobertura y de tu categoría de edad.",
+    "BLOCK_FORMATO": "Formato de la licencia",
+    "BLOCK_FORMATO_DESC": "Digital al instante o tarjeta física para recoger en el club.",
+    "PASO1": {
+      "TITULO": "Datos Personales"
+    },
+    "PASO2": {
+      "TITULO": "Modalidad y Licencia"
+    },
+    "PASO3": {
+      "TITULO": "Comunicaciones"
+    },
+    "PASO4": {
+      "TITULO": "Resumen y Pago"
+    },
     "NOMBRE": "Nombre",
     "APELLIDOS": "Apellidos",
     "GENERO": "Género",
@@ -92,16 +135,21 @@
     "TELEFONO": "Teléfono",
     "SIGUIENTE": "Siguiente",
     "ANTERIOR": "Anterior",
+    "PASO_PROGRESO": "Paso {{current}} de {{total}}",
     "SITUACION_PREGUNTA": "¿Cuál es tu situación?",
     "SITUACION": {
-      "NUEVA": "Nueva alta",
-      "RENOVACION": "Renovación",
-      "OTRO_CLUB": "Vengo de otro club (ya estoy federado)",
-      "NO_FEDERARME": "No deseo federarme (Solo socio)"
+      "FEMECV": "Socio + FEMECV",
+      "FEMECV_DESC": "Únete al CECB y tramita tu licencia FEMECV, tanto si es la primera vez como si la renuevas.",
+      "OTRO_CLUB": "Socio + federado por otro club",
+      "OTRO_CLUB_DESC": "Ya tienes una licencia FEMECV por otro club y quieres asociarte al CECB.",
+      "NO_FEDERARME": "Solo socio, sin FEMECV",
+      "NO_FEDERARME_DESC": "Te asocias al CECB sin licencia FEMECV."
     },
     "NOMBRE_CLUB": "Nombre del club de origen",
     "SUBIR_LICENCIA": "Subir imagen de la parte posterior de tu licencia 2027 (donde figuran tus datos)",
+    "SUBIR_AYUDA": "JPG, PNG o PDF · máx. 10 MB",
     "TIPO_LICENCIA": "Tipo de licencia",
+    "DESDE": "Desde",
     "INFO_FEDME": "Habilitación FEDME: Si participas en competiciones y actividades FEDME o utilizas los refugios con descuento. Edades: Adulto (≥18 años), Juvenil (14-17 años), Infantil (0-13 años).",
     "VER_TARIFAS": "Ver todas las tarifas y modalidades 2027",
     "CATEGORIA_DETECTADA": "Categoría 2027 según tu fecha de nacimiento",
@@ -111,7 +159,9 @@
     "FORMATO_LICENCIA": "Formato de la licencia",
     "FORMATO": {
       "DIGITAL": "Digital",
-      "FISICO": "Físico"
+      "DIGITAL_DESC": "0 € · Disponible al instante",
+      "FISICO": "Físico",
+      "FISICO_DESC": "+2 € · Tarjeta física, recogida en el club"
     },
     "SUBIR_DNI_MENOR": "DNI del menor o Libro de Familia",
     "SUBIR_ACREDITACION_PADRE": "Acreditación de padre/madre (DNI o Libro de Familia)",
@@ -168,7 +218,6 @@
     "NUEVA_INSCRIPCION": "Realizar otra inscripción",
     "ERROR_ENVIO": "Hubo un error al enviar la inscripción. Por favor, inténtalo de nuevo más tarde.",
     "ERROR_FORMULARIO": "Por favor, completa todos los campos obligatorios.",
-
     "Adulto": "Adulto",
     "Juvenil": "Juvenil",
     "Infantil": "Infantil",
@@ -207,6 +256,12 @@
         "TITULO": "Modalidad C",
         "DESC": "Cobertura Mundial (hasta 7000m)"
       }
-    }
+    },
+    "OPCION": {
+      "BASE_DESC": "Cobertura base de la modalidad",
+      "FEDME_DESC": "Incluye habilitación FEDME"
+    },
+    "SITUACION_LEAD": "Cuéntanos tu situación y elige la licencia que necesitas.",
+    "MODALIDAD": "Modalidad"
   }
 }

@@ -18,7 +18,10 @@ export function app(): express.Express {
 
   const commonEngine = new CommonEngine({
     allowedHosts: [
-      /* Configure your hosts here */
+      'localhost',
+      '127.0.0.1',
+      'clubescaladacostablanca.com',
+      'www.clubescaladacostablanca.com',
     ],
   });
 

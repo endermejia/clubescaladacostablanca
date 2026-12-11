@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { DatePipe, NgOptimizedImage } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { getThumbnailPath, handleImageError } from '../utils/image-utils';
@@ -19,50 +19,48 @@ export interface PostCardModel {
   selector: 'app-post-card',
   template: `
     @if (postCard) {
-      <div class="h-100 d-flex flex-column cursor-pointer" (click)="openPost()">
-        <div class="img-zoom position-relative" style="height: 240px">
+      <a
+        class="post-tile text-decoration-none"
+        [routerLink]="postCard.id ? ['/post', postCard.id] : null"
+        [attr.aria-label]="postCard.title"
+      >
+        <div class="tile-media">
           <img
             [ngSrc]="getThumbnailPath(postCard.img.src)"
             fill
             [alt]="postCard.title"
-            class="img-fluid"
-            style="object-fit: cover"
+            sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw"
+            (error)="onImageError($event, postCard.img.src)"
           />
-          <div class="position-absolute top-0 end-0 m-3">
-            <span
-              class="badge bg-white text-primary rounded-pill px-3 py-2 shadow-sm font-heading small"
-            >
-              {{ postCard.date | date: 'dd MMM yyyy' }}
-            </span>
-          </div>
+          @if (postCard.date) {
+            <span class="tile-date">{{
+              postCard.date | date: 'dd MMM yyyy'
+            }}</span>
+          }
         </div>
 
-        <div class="p-4 d-flex flex-column flex-grow-1">
-          <h3 class="h5 font-heading text-primary mb-3">
-            {{ postCard.title }}
-          </h3>
-          <p class="text-muted small mb-4 flex-grow-1">
-            {{ postCard.description }}
-          </p>
-
-          <div
-            class="mt-auto d-flex align-items-center text-secondary font-heading small text-uppercase letter-spacing-1"
-          >
+        <div class="tile-body">
+          <span class="tile-kicker">{{ 'blog.kicker' | translate }}</span>
+          <h3>{{ postCard.title }}</h3>
+          @if (postCard.description) {
+            <p class="tile-author">{{ postCard.description }}</p>
+          }
+          <span class="tile-more">
             {{ 'blog.read_more' | translate }}
-            <i class="bi bi-chevron-right ms-2 mt-1"></i>
-          </div>
+            <span class="arrow" aria-hidden="true">
+              <i class="bi bi-arrow-up-right"></i>
+            </span>
+          </span>
         </div>
-      </div>
+      </a>
     }
   `,
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, NgOptimizedImage, TranslateModule],
+  imports: [RouterLink, DatePipe, NgOptimizedImage, TranslateModule],
 })
 export class PostCardComponent {
   @Input() public postCard: PostCardModel | undefined;
-
-  private router = inject(Router);
 
   public getThumbnailPath(src: string): string {
     return getThumbnailPath(src);
@@ -70,11 +68,5 @@ export class PostCardComponent {
 
   public onImageError(event: any, originalSrc: string): void {
     handleImageError(event, originalSrc);
-  }
-
-  openPost(): void {
-    if (this.postCard?.id) {
-      this.router.navigate(['post', this.postCard.id]);
-    }
   }
 }

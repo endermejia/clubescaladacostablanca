@@ -1,5 +1,6 @@
 {
   "general": {
+    "skip": "Saltar al contingut",
     "home": "Inici"
   },
   "nav": {
@@ -13,34 +14,54 @@
     "subtitle": "Costa Blanca",
     "description": "Per una escalada compatible amb el medi.",
     "cta_news": "Veure Actualitat",
-    "cta_join": "Fes-te Soci"
+    "cta_join": "Fes-te Soci",
+    "eyebrow": "Costa Blanca · Alacant i La Safor",
+    "aside_eyebrow": "Temporada 2027",
+    "aside_title": "Llicències i quota de soci",
+    "aside_text": "Alta en línia en menys de cinc minuts.",
+    "aside_price": "15 €",
+    "aside_price_label": "quota de soci",
+    "aside_cta": "Veure inscripció",
+    "scroll": "Descobreix el club"
   },
   "blog": {
+    "eyebrow": "01 — Actualitat",
     "title": "Actualitat del Club",
     "subtitle": "Regulacions, actuacions i últimes notícies de les nostres activitats per la Costa Blanca.",
     "load_more": "Veure més publicacions",
     "load_less": "Veure menys",
     "prev": "Anterior",
     "next": "Següent",
-    "others": "Altres publicacions",
+
+    "publications": "Publicacions",
+    "current": "Actual",
+    "loading": "Carregant article…",
     "read_more": "Llegir article",
+    "kicker": "Notícia",
+    "join_eyebrow": "Fes-te soci",
+    "join_logo_alt": "Logotip històric del Club Escalada Costa Blanca",
     "join_title": "Compromés amb l'escalada a la Costa Blanca?",
     "join_desc": "Fes-te soci i dóna'ns suport en la creació d'acords amb les institucions mediambientals per a regular i protegir les nostres zones d'escalada.",
     "join_btn": "Uneix-te al Club!"
   },
   "about": {
+    "eyebrow": "02 — La comunitat",
     "title": "Coneix el Club",
     "subtitle": "Molt més que una associació, som una comunitat d'amants de la roca.",
     "img_caption": "Junta Directiva al Puig Campana",
+    "map_title": "Mapa de les comarques de la Costa Blanca",
+    "map_hint": "Passa el cursor (o toca) una comarca per a conéixer el seu vocal.",
     "eco_title": "Per una escalada compatible amb el medi.",
     "eco_p1": "Som una comunitat compromesa amb l'escalada responsable i el respecte pel medi ambient.",
     "eco_p2": "La nostra passió per aquest esport va de la mà de la cura de les zones naturals on el practiquem. Col·laborant amb organitzacions locals i autoritats per assegurar un equilibri entre el gaudi de l'escalada i la preservació de l'entorn.",
     "eco_p3": "Uneix-te a nosaltres en la nostra recerca d'aventura conscient i respectuosa a la bella Costa Blanca.",
+    "board_eyebrow": "Equip",
     "board_title": "Junta Directiva",
     "board_pres_desc": "President i vocal de l'Alacantí",
     "board_vp_desc": "Vicepresident i contacte amb la",
     "board_sec_desc": "Secretària",
     "board_tres_desc": "Tresorer",
+    "vocal_eyebrow": "Territori",
     "vocal_title": "Vocals",
     "vocal_ma_desc": "Vocal de la Marina Alta",
     "vocal_mb_desc": "Vocal de la Marina Baixa",
@@ -53,6 +74,7 @@
     "vocal_sa_desc": "Vocal de la Safor"
   },
   "contact": {
+    "eyebrow": "03 — Contacte",
     "title": "Uneix-te al Club",
     "subtitle": "Tens alguna pregunta? Vols informar-te sobre com ser soci? Estem ací per ajudar-te.",
     "info_title": "Informació de Contacte",
@@ -63,20 +85,32 @@
     "form_email": "Correu electrònic",
     "form_phone": "Telèfon",
     "form_message": "Missatge",
-    "form_send": "Enviar missatge"
+    "form_send": "Enviar missatge",
+    "phone_note": "Escriu-nos per email o xarxes socials i et respondrem com més prompte millor."
   },
   "footer": {
     "tagline": "Passió per la roca, compromís amb la muntanya. El club de referència a la Costa Blanca.",
     "collab": "Col·laborem amb:",
     "follow": "Segueix-nos",
-    "rights": "Tots els drets reservats."
+    "rights": "Tots els drets reservats.",
+    "made": "Fet per i per a escaladors"
   },
   "INSCRIPCION": {
     "TITULO": "Formulari d'Inscripció C.E.C.B. 2027",
-    "PASO1": { "TITULO": "Dades Personals" },
-    "PASO2": { "TITULO": "Modalitat i Llicència" },
-    "PASO3": { "TITULO": "Comunicacions" },
-    "PASO4": { "TITULO": "Resum i Pagament" },
+    "EYEBROW": "Temporada 2027",
+    "INTRO": "Completa les teves dades, tria la teva llicència i assegura la teva plaça al club. Trigaràs menys de cinc minuts.",
+    "PASO1": {
+      "TITULO": "Dades Personals"
+    },
+    "PASO2": {
+      "TITULO": "Modalitat i Llicència"
+    },
+    "PASO3": {
+      "TITULO": "Comunicacions"
+    },
+    "PASO4": {
+      "TITULO": "Resum i Pagament"
+    },
     "NOMBRE": "Nom",
     "APELLIDOS": "Cognoms",
     "GENERO": "Gènere",
@@ -92,15 +126,19 @@
     "TELEFONO": "Telèfon",
     "SIGUIENTE": "Següent",
     "ANTERIOR": "Anterior",
+    "PASO_PROGRESO": "Pas {{current}} de {{total}}",
     "SITUACION_PREGUNTA": "Quina és la teva situació?",
     "SITUACION": {
-      "NUEVA": "Nova alta",
-      "RENOVACION": "Renovació",
-      "OTRO_CLUB": "Vinc d'un altre club (ja estic federat)",
-      "NO_FEDERARME": "No desitjo federar-me (Només soci)"
+      "FEMECV": "Soci + FEMECV",
+      "FEMECV_DESC": "Associa't al CECB i tramita la teva llicència FEMECV, tant si és la primera vegada com si la renoves.",
+      "OTRO_CLUB": "Soci + federat per un altre club",
+      "OTRO_CLUB_DESC": "Ja tens una llicència FEMECV per un altre club i vols associar-te al CECB.",
+      "NO_FEDERARME": "Només soci, sense FEMECV",
+      "NO_FEDERARME_DESC": "T'associes al CECB sense llicència FEMECV."
     },
     "NOMBRE_CLUB": "Nom del club d'origen",
     "SUBIR_LICENCIA": "Pujar imatge de la part posterior de la teva llicència 2027 (on figuren les teves dades)",
+    "SUBIR_AYUDA": "JPG, PNG o PDF · màx. 10 MB",
     "TIPO_LICENCIA": "Tipus de llicència",
     "INFO_FEDME": "Habilitació FEDME: Si participes en competicions i activitats FEDME o utilitzes els refugis amb descompte. Edats: Adult (≥18 anys), Juvenil (14-17 anys), Infantil (0-13 anys).",
     "VER_TARIFAS": "Veure totes les tarifes i modalitats 2027",
@@ -111,7 +149,9 @@
     "FORMATO_LICENCIA": "Format de la llicència",
     "FORMATO": {
       "DIGITAL": "Digital",
-      "FISICO": "Físic"
+      "DIGITAL_DESC": "0 € · Disponible a l'instant",
+      "FISICO": "Físic",
+      "FISICO_DESC": "+2 € · Targeta física, recollida al club"
     },
     "SUBIR_DNI_MENOR": "DNI del menor o Llibre de Família",
     "SUBIR_ACREDITACION_PADRE": "Acreditació de pare/mare (DNI o Llibre de Família)",
@@ -168,9 +208,7 @@
     "NUEVA_INSCRIPCION": "Fer una altra inscripció",
     "ERROR_ENVIO": "Hi ha hagut un error en enviar la inscripció. Per favor, torna-ho a intentar más tard.",
     "ERROR_FORMULARIO": "Per favor, completa tots els camps obligatoris.",
-
     "Adulto": "Adult",
-
     "Juvenil": "Juvenil",
     "Infantil": "Infantil",
     "LICENCIAS": {
@@ -208,6 +246,22 @@
         "TITULO": "Modalitat C",
         "DESC": "Cobertura Mundial (fins a 7000m)"
       }
-    }
+    },
+    "BLOCK_PERSONAL": "Dades personals",
+    "BLOCK_PERSONAL_DESC": "Com t'identifiquem al club i a la federació.",
+    "BLOCK_CONTACT": "Contacte i domicili",
+    "BLOCK_CONTACT_DESC": "Per a enviar-te la llicència i els avisos importants del club.",
+    "BLOCK_SITUACION_DESC": "Tria l'opció que millor descriga el teu cas.",
+    "BLOCK_LICENCIA": "Tria la teva llicència",
+    "BLOCK_LICENCIA_DESC": "El preu depén de la cobertura i de la teva categoria d'edat.",
+    "BLOCK_FORMATO": "Format de la llicència",
+    "BLOCK_FORMATO_DESC": "Digital a l'instant o targeta física per a recollir al club.",
+    "DESDE": "Des de",
+    "OPCION": {
+      "BASE_DESC": "Cobertura base de la modalitat",
+      "FEDME_DESC": "Inclou habilitació FEDME"
+    },
+    "SITUACION_LEAD": "Explica'ns la teva situació i tria la llicència que necessites.",
+    "MODALIDAD": "Modalitat"
   }
 }

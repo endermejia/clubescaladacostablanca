@@ -1,133 +1,149 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ItemCardComponent } from './item-card.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgOptimizedImage } from '@angular/common';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ImageModalComponent } from './image-modal.component';
+import { MapaComarcasComponent } from './mapa-comarcas.component';
 import { getThumbnailPath, handleImageError } from '../utils/image-utils';
+
+interface Member {
+  name: string;
+  key: string;
+  img: string;
+  linkUrl?: string;
+  linkText?: string;
+  linkAriaLabel?: string;
+}
 
 @Component({
   selector: 'app-sobre-nosotros',
   template: `
     <article class="container">
-      <!-- Section Title -->
-      <div class="section-title">
-        <h2>{{ 'about.title' | translate }}</h2>
-        <p class="lead text-muted">
-          {{ 'about.subtitle' | translate }}
-        </p>
-      </div>
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">{{ 'about.eyebrow' | translate }}</p>
+          <h2>{{ 'about.title' | translate }}</h2>
+        </div>
+        <p class="section-lead">{{ 'about.subtitle' | translate }}</p>
+      </header>
 
-      <div class="row align-items-center mb-5 pb-5">
-        <div class="col-lg-6 mb-4 mb-lg-0">
-          <div
-            class="d-block position-relative gallery-item card-modern img-zoom cursor-pointer rounded-4 overflow-hidden"
-            (click)="openImage('/assets/image.png', 'about.img_caption')"
-            style="height: 400px"
-          >
-            <img
-              class="img-fluid w-100 rounded-4"
-              [ngSrc]="getThumb('assets/image.png')"
-              alt="Integrantes del Club Escalada Costa Blanca"
-              fill
-              style="object-fit: cover; display: block;"
-              (error)="onImageError($event, 'assets/image.png')"
-            />
+      <div class="row g-5 align-items-center mb-5 pb-lg-4">
+        <div class="col-lg-6">
+          <div class="about-figure">
+            <span class="badge-sun" aria-hidden="true">
+              Costa<br />Blanca
+            </span>
             <div
-              class="gallery-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-25 opacity-0 transition-all"
+              class="about-img"
+              role="button"
+              tabindex="0"
+              (click)="openImage('/assets/image.png', 'about.img_caption')"
+              (keydown.enter)="openImage('/assets/image.png', 'about.img_caption')"
             >
-              <i class="bi bi-zoom-in text-white fs-1"></i>
+              <img
+                [ngSrc]="getThumb('assets/image.png')"
+                alt="Integrantes del Club Escalada Costa Blanca"
+                fill
+                sizes="(max-width: 991px) 100vw, 50vw"
+                (error)="onImageError($event, 'assets/image.png')"
+              />
+              <span class="zoom-hint" aria-hidden="true">
+                <i class="bi bi-zoom-in"></i>
+              </span>
             </div>
           </div>
         </div>
-        <div class="col-lg-6 ps-lg-5">
-          <h3 class="font-heading text-primary mb-4">
-            {{ 'about.eco_title' | translate }}
-          </h3>
-          <div class="lead">
-            <p class="mb-4">
-              {{ 'about.eco_p1' | translate }}
-            </p>
-            <p class="mb-4">
-              {{ 'about.eco_p2' | translate }}
-            </p>
-            <p class="mb-4">
-              {{ 'about.eco_p3' | translate }}
-            </p>
+        <div class="col-lg-6 ps-lg-4">
+          <div class="about-copy">
+            <h3>{{ 'about.eco_title' | translate }}</h3>
+            <p class="about-lead">{{ 'about.eco_p1' | translate }}</p>
+            <p>{{ 'about.eco_p2' | translate }}</p>
+            <p class="mb-0">{{ 'about.eco_p3' | translate }}</p>
           </div>
         </div>
       </div>
 
-      <div class="row align-items-center pt-5">
-        <div class="col-lg-6 order-lg-2 mb-5 mb-lg-0 text-center">
-          <div class="position-relative d-inline-block card-modern p-4">
-            <img
-              class="img-fluid rounded-4"
-              [ngSrc]="getThumb('assets/mapa-alicante.webp')"
-              [alt]="'about.eco_title' | translate"
-              width="500"
-              height="500"
-              style="object-fit: contain"
-              (error)="onImageError($event, 'assets/mapa-alicante.webp')"
-            />
+      <div class="row g-5 align-items-center mt-lg-4">
+        <div class="col-lg-6">
+          <div class="section-head section-head--stack mb-4">
+            <div>
+              <p class="eyebrow">{{ 'about.board_eyebrow' | translate }}</p>
+              <h3 class="board-title">{{ 'about.board_title' | translate }}</h3>
+            </div>
           </div>
-        </div>
-        <div class="col-lg-6 order-lg-1 pe-lg-5">
-          <h3 class="font-heading text-primary mb-4">
-            {{ 'about.board_title' | translate }}
-          </h3>
-          <div class="row g-4">
+          <div class="d-flex flex-column gap-3">
             @for (member of boardMembers; track member.name) {
-              <div class="col-12">
-                @defer (on viewport) {
-                  <div class="card-modern bg-white p-3 team-card">
-                    <app-item-card
-                      [title]="member.name"
-                      [description]="member.key | translate"
-                      [img]="member.img"
-                      [linkUrl]="member.linkUrl"
-                      [linkText]="member.linkText"
-                      [linkAriaLabel]="member.linkAriaLabel"
-                    >
-                    </app-item-card>
+              @defer (on viewport) {
+                <div class="role-card">
+                  <div class="role-avatar">
+                    <img
+                      [src]="getThumb(member.img)"
+                      [alt]="member.name"
+                      width="84"
+                      height="84"
+                      loading="lazy"
+                      (error)="onImageError($event, member.img)"
+                    />
                   </div>
-                } @placeholder {
-                  <div
-                    class="card-modern bg-white p-3 team-card"
-                    style="min-height: 140px; border: 1px solid rgba(0,0,0,0.05)"
-                  ></div>
-                }
-              </div>
+                  <div class="role-body">
+                    <p class="role-name">{{ member.name }}</p>
+                    <p class="role-title">
+                      {{ member.key | translate }}
+                      @if (member.linkUrl && member.linkText) {
+                        <a
+                          [href]="member.linkUrl"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          [attr.aria-label]="member.linkAriaLabel || member.linkText"
+                          >{{ member.linkText }}</a
+                        >
+                      }
+                    </p>
+                  </div>
+                </div>
+              } @placeholder {
+                <div class="role-card" style="min-height: 108px"></div>
+              }
             }
           </div>
         </div>
+
+        <div class="col-lg-6">
+          <div class="map-shell">
+            <app-mapa-comarcas></app-mapa-comarcas>
+          </div>
+        </div>
       </div>
 
-      <div class="mt-5 pt-5">
-        <div class="text-center mb-5">
-          <h3 class="font-heading text-primary">
-            {{ 'about.vocal_title' | translate }}
-          </h3>
+      <div class="mt-5 pt-lg-4">
+        <div class="section-head section-head--stack mb-4">
+          <div>
+            <p class="eyebrow">{{ 'about.vocal_eyebrow' | translate }}</p>
+            <h3 class="board-title">{{ 'about.vocal_title' | translate }}</h3>
+          </div>
         </div>
         <div class="row g-4 justify-content-center">
           @for (member of vocalMembers; track member.name) {
-            <div class="col-md-6 col-lg-4">
+            <div class="col-6 col-md-4 col-lg-3">
               @defer (on viewport) {
-                <div
-                  class="card-modern bg-white p-4 h-100 team-card text-center"
-                >
-                  <app-item-card
-                    [title]="member.name"
-                    [description]="member.key | translate"
-                    [img]="member.img"
-                  >
-                  </app-item-card>
+                <div class="member-tile">
+                  <div class="member-avatar">
+                    <img
+                      [src]="getThumb(member.img)"
+                      [alt]="member.name"
+                      width="104"
+                      height="104"
+                      loading="lazy"
+                      (error)="onImageError($event, member.img)"
+                    />
+                  </div>
+                  <div>
+                    <p class="member-name">{{ member.name }}</p>
+                    <p class="member-role">{{ member.key | translate }}</p>
+                  </div>
                 </div>
               } @placeholder {
-                <div
-                  class="card-modern bg-white p-4 h-100 team-card"
-                  style="min-height: 300px; border: 1px solid rgba(0,0,0,0.05)"
-                ></div>
+                <div class="member-tile" style="min-height: 220px"></div>
               }
             </div>
           }
@@ -137,23 +153,30 @@ import { getThumbnailPath, handleImageError } from '../utils/image-utils';
   `,
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ItemCardComponent, TranslateModule, NgOptimizedImage],
+  imports: [TranslateModule, NgOptimizedImage, MapaComarcasComponent],
   styles: [
     `
-      .cursor-pointer {
-        cursor: pointer;
+      .section-head--stack {
+        display: block;
+        border-top: 0;
+        padding-top: 0;
+        margin-bottom: 1.5rem;
       }
-      .transition-all {
-        transition: all 0.3s ease;
+      .board-title {
+        margin: 0;
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        color: var(--sea-900);
       }
-      .gallery-item:hover .gallery-overlay {
-        opacity: 1 !important;
+      .map-shell {
+        padding: clamp(1rem, 2vw, 1.5rem);
+        border: 1px solid var(--sand-200);
+        border-radius: var(--radius-lg);
+        background: var(--white);
+        box-shadow: var(--shadow-sm);
       }
-      .gallery-item:hover img {
-        transform: scale(1.05);
-      }
-      .img-zoom img {
-        transition: transform 0.5s ease;
+      .about-img:focus-visible {
+        outline: 3px solid var(--orange);
+        outline-offset: 4px;
       }
     `,
   ],
@@ -162,7 +185,7 @@ export class SobreNosotrosComponent {
   private modalService = inject(NgbModal);
   private translate = inject(TranslateService);
 
-  public readonly boardMembers: {name: string, key: string, img: string, linkUrl?: string, linkText?: string, linkAriaLabel?: string}[] = [
+  public readonly boardMembers: Member[] = [
     {
       name: 'Roberto López Santodomingo',
       key: 'about.board_pres_desc',
@@ -174,7 +197,8 @@ export class SobreNosotrosComponent {
       img: '/assets/socios/anta.webp',
       linkUrl: 'https://femecv.com/',
       linkText: 'FEMECV',
-      linkAriaLabel: 'Federación de Deportes de Montaña y Escalada de la Comunidad Valenciana',
+      linkAriaLabel:
+        'Federación de Deportes de Montaña y Escalada de la Comunidad Valenciana',
     },
     {
       name: 'Yolanda López López',
@@ -188,7 +212,7 @@ export class SobreNosotrosComponent {
     },
   ];
 
-  public readonly vocalMembers = [
+  public readonly vocalMembers: Member[] = [
     {
       name: 'Roy De Valera Paseca',
       key: 'about.vocal_ma_desc',

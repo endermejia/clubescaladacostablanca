@@ -23,6 +23,7 @@
             "polyfills": [],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "progress": false,
             "assets": [
               "src/favicon.ico",
               "src/assets",
@@ -121,7 +122,8 @@
             "outputPath": "dist/club-escalada-costa-blanca/server",
             "main": "src/server.ts",
             "tsConfig": "tsconfig.server.json",
-            "inlineStyleLanguage": "scss"
+            "inlineStyleLanguage": "scss",
+            "progress": false
           },
           "configurations": {
             "production": {
@@ -139,6 +141,9 @@
         },
         "serve-ssr": {
           "builder": "@angular-devkit/build-angular:ssr-dev-server",
+          "options": {
+            "progress": false
+          },
           "configurations": {
             "development": {
               "browserTarget": "club-escalada-costa-blanca:build:development",

@@ -44,3 +44,8 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Local agent tooling (skills, prompts, locks)
+/.agents/
+/.codex/
+/skills-lock.json

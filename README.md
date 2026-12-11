@@ -1,17 +1,12 @@
 # ClubEscaladaCostaBlanca
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.0.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) and uses Angular 21 with SSR.
 
 ## Environment Configuration
 
-Before running the application, you need to set up the environment files:
+`src/app/environments/environment.ts` (development) and `environment.prod.ts` (production) are committed to the repository. Production builds file-replace the former with the latter (`angular.json`).
 
-1. Copy `src/app/environments/environment.sample.ts` to `src/app/environments/environment.ts` (for development) and `src/app/environments/environment.prod.ts` (for production).
-2. Replace the placeholder values with your actual values:
-   - `bloggerUrl`: The URL for your Blogger API (e.g., 'https://www.googleapis.com/blogger/v3/blogs/YOUR_BLOG_ID')
-   - `bloggerApiKey`: Your Blogger API key
-
-Note: The environment files are excluded from version control to protect sensitive information.
+Both files define `scriptUrl`: the Google Apps Script web app that stores registration form submissions in a Google Sheet (see `instructions.md`). The sample file mentioned in older versions of this README (`environment.sample.ts`) does not exist.
 
 ## Development server
 
